@@ -3,1105 +3,753 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Diagnóstico Personalizado | Escoliose Academy</title>
+<title>Diagnóstico Escoliose | Dra. Luziane Mendes</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
 
-  :root {
-    --terracota: #A0522D;
-    --terracota-deep: #7B3F1E;
-    --terracota-light: #C8764A;
-    --creme: #F5F0E8;
-    --creme-dark: #EDE6D8;
-    --marrom: #4A2C1A;
-    --texto: #2D1F14;
-    --cinza: #8A7B6F;
-    --branco: #FDFAF5;
-    --verde-soft: #5C7A5C;
-    --borda: rgba(160,82,45,0.18);
-  }
+:root {
+  /* Paleta principal */
+  --gold:        #B8963E;
+  --gold-light:  #D4A84B;
+  --gold-pale:   #F5EDD8;
+  --gold-dark:   #8C6E28;
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  /* Blocos */
+  --off-white:   #FDFBF8;
+  --white:       #FFFFFF;
+  --bege:        #EDE4D4;
+  --bege-dark:   #D9CCBA;
+  --terra:       #A0522D;
+  --terra-light: #C8764A;
+  --terra-dark:  #7B3F1E;
+  --terra-pale:  #F2E8E1;
+  --black:       #141414;
+  --black2:      #1E1E1E;
+  --black3:      #282828;
 
-  body {
-    font-family: 'Jost', sans-serif;
-    background: var(--creme);
-    color: var(--texto);
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
+  /* Texto */
+  --txt-dark:    #1A1A1A;
+  --txt-mid:     #5A5A5A;
+  --txt-light:   #9A9A9A;
+  --txt-white:   #FFFFFF;
+  --txt-white70: rgba(255,255,255,0.72);
+  --txt-white45: rgba(255,255,255,0.45);
 
-  /* ── HEADER ── */
-  .header {
-    background: var(--terracota-deep);
-    padding: 18px 32px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .logo {
-    font-family: 'Cormorant Garamond', serif;
-    color: var(--branco);
-    font-size: 1.25rem;
-    font-weight: 300;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-  .logo span { font-style: normal; font-weight: 300; color: var(--branco); }
-  .logo-sub {
-    font-family: 'Jost', sans-serif;
-    color: var(--branco);
-    font-size: 0.62rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    display: block;
-    margin-top: 2px;
-  }
+  /* Bordas */
+  --border:      #E4DDD4;
+  --border-dark: rgba(255,255,255,0.10);
+  --border-terra:rgba(200,118,74,0.28);
 
-  /* ── PROGRESS ── */
-  .progress-bar-wrap {
-    background: rgba(0,0,0,0.12);
-    height: 3px;
-    width: 100%;
-  }
-  .progress-bar-fill {
-    height: 3px;
-    background: var(--terracota-light);
-    transition: width 0.5s ease;
-    width: 0%;
-  }
+  --shadow:      0 2px 18px rgba(0,0,0,0.07);
+  --shadow-md:   0 6px 30px rgba(0,0,0,0.12);
+  --radius:      16px;
+  --radius-sm:   10px;
 
-  /* ── SCREENS ── */
-  .screen {
-    display: none;
-    min-height: calc(100vh - 70px);
-    animation: fadeUp 0.4s ease forwards;
-  }
-  .screen.active { display: flex; flex-direction: column; }
+  --green:       #2D9B5A;
+  --green-dark:  #237A47;
+}
 
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(16px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--off-white); color: var(--txt-dark); min-height: 100vh; overflow-x: hidden; }
 
-  /* ── HERO / INTRO ── */
-  #screen-intro {
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 60px 24px;
-    background: linear-gradient(160deg, var(--creme) 60%, var(--creme-dark) 100%);
-  }
-  .intro-eyebrow {
-    font-family: 'Jost', sans-serif;
-    font-size: 0.68rem;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    color: var(--terracota);
-    margin-bottom: 20px;
-  }
-  .intro-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2rem, 5vw, 3.4rem);
-    font-weight: 300;
-    line-height: 1.15;
-    color: var(--marrom);
-    max-width: 640px;
-    margin: 0 auto 18px;
-  }
-  .intro-title em { font-style: italic; color: var(--terracota); }
-  .intro-sub {
-    font-size: 0.95rem;
-    color: var(--cinza);
-    max-width: 480px;
-    margin: 0 auto 40px;
-    line-height: 1.7;
-    font-weight: 300;
-  }
-  .intro-badges {
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-bottom: 44px;
-  }
-  .badge {
-    background: var(--branco);
-    border: 1px solid var(--borda);
-    color: var(--terracota-deep);
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
-    padding: 7px 16px;
-    border-radius: 2px;
-    font-weight: 500;
-    text-transform: uppercase;
-  }
+/* ════════════════════════
+   GOLD LINE + HEADER
+════════════════════════ */
+.gold-line {
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold) 25%, var(--gold-light) 50%, var(--gold) 75%, transparent);
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+}
+.header {
+  background: var(--white);
+  padding: 18px 24px 14px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 3px; z-index: 100;
+}
+.brand { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--txt-dark); }
+.brand-i { color: var(--gold); }
+.brand-sub { font-size: 0.6rem; color: var(--txt-light); letter-spacing: 0.18em; text-transform: uppercase; margin-top: 3px; }
 
-  /* ── BUTTONS ── */
-  .btn-primary {
-    background: var(--terracota);
-    color: var(--branco);
-    border: none;
-    padding: 16px 44px;
-    font-family: 'Jost', sans-serif;
-    font-size: 0.85rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    cursor: pointer;
-    border-radius: 2px;
-    transition: background 0.2s, transform 0.15s;
-    font-weight: 500;
-  }
-  .btn-primary:hover { background: var(--terracota-deep); transform: translateY(-1px); }
+.progress-wrap { height: 3px; background: var(--border); position: sticky; top: 60px; z-index: 99; }
+.progress-fill { height: 3px; background: var(--gold); transition: width 0.5s cubic-bezier(.4,0,.2,1); width: 0%; }
 
-  .btn-secondary {
-    background: transparent;
-    color: var(--terracota);
-    border: 1.5px solid var(--terracota);
-    padding: 13px 32px;
-    font-family: 'Jost', sans-serif;
-    font-size: 0.82rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    cursor: pointer;
-    border-radius: 2px;
-    transition: all 0.2s;
-    font-weight: 500;
-  }
-  .btn-secondary:hover { background: var(--terracota); color: var(--branco); }
+/* ════════════════════════
+   SCREENS (QUIZ)
+════════════════════════ */
+.screen { display: none; animation: fadeUp 0.38s ease forwards; }
+.screen.active { display: block; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
 
-  /* ── MOMENT SELECTION ── */
-  #screen-momento {
-    padding: 60px 24px;
-    align-items: center;
-  }
-  .section-header {
-    text-align: center;
-    max-width: 600px;
-    margin: 0 auto 48px;
-  }
-  .section-header h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
-    font-weight: 300;
-    color: var(--marrom);
-    line-height: 1.3;
-    margin-bottom: 12px;
-  }
-  .section-header h2 em { font-style: italic; color: var(--terracota); }
-  .section-header p {
-    font-size: 0.9rem;
-    color: var(--cinza);
-    line-height: 1.7;
-    font-weight: 300;
-  }
+.page-wrap { max-width: 520px; margin: 0 auto; padding: 48px 24px 80px; }
 
-  .momento-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
-    max-width: 980px;
-    width: 100%;
-    margin: 0 auto;
-  }
-  .momento-card {
-    background: var(--branco);
-    border: 1.5px solid var(--borda);
-    padding: 36px 28px;
-    cursor: pointer;
-    border-radius: 4px;
-    transition: all 0.25s;
-    text-align: left;
-    position: relative;
-    overflow: hidden;
-  }
-  .momento-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 3px;
-    height: 100%;
-    background: var(--terracota);
-    transform: scaleY(0);
-    transition: transform 0.25s;
-    transform-origin: bottom;
-  }
-  .momento-card:hover { border-color: var(--terracota); transform: translateY(-3px); box-shadow: 0 12px 36px rgba(160,82,45,0.1); }
-  .momento-card:hover::before { transform: scaleY(1); }
-  .momento-icon { font-size: 2rem; margin-bottom: 16px; display: block; }
-  .momento-tag {
-    font-size: 0.62rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--terracota);
-    font-weight: 600;
-    margin-bottom: 8px;
-  }
-  .momento-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.45rem;
-    font-weight: 400;
-    color: var(--marrom);
-    line-height: 1.25;
-    margin-bottom: 10px;
-  }
-  .momento-desc {
-    font-size: 0.83rem;
-    color: var(--cinza);
-    line-height: 1.65;
-    font-weight: 300;
-  }
+/* INTRO */
+#s-intro .page-wrap { text-align: center; padding-top: 56px; }
+.intro-eyebrow { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+.intro-title { font-family: 'Libre Baskerville', serif; font-size: clamp(1.8rem,5vw,2.8rem); font-weight: 700; line-height: 1.2; color: var(--txt-dark); margin-bottom: 16px; }
+.intro-title em { font-style: italic; color: var(--gold); }
+.intro-sub { font-size: 0.92rem; color: var(--txt-mid); line-height: 1.75; max-width: 400px; margin: 0 auto 40px; }
+.intro-sub strong { color: var(--txt-dark); font-weight: 600; }
+.trust-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 44px; }
+.trust-chip { display: flex; align-items: center; gap: 7px; background: var(--off-white); border: 1px solid var(--border); border-radius: 100px; padding: 8px 16px; font-size: 0.76rem; color: var(--txt-mid); }
+.trust-chip .ic { color: var(--gold); }
 
-  /* ── QUESTIONS ── */
-  #screen-perguntas {
-    padding: 0;
-    justify-content: flex-start;
-  }
-  .questions-header {
-    background: var(--terracota-deep);
-    padding: 32px 40px;
-    color: var(--branco);
-  }
-  .questions-header .momento-label {
-    font-size: 0.65rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: rgba(253,250,245,0.6);
-    margin-bottom: 8px;
-  }
-  .questions-header h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.6rem;
-    font-weight: 300;
-    font-style: italic;
-  }
-  .q-counter {
-    font-size: 0.72rem;
-    color: rgba(253,250,245,0.5);
-    margin-top: 8px;
-    letter-spacing: 0.1em;
-  }
+.btn-cta { display: block; width: 100%; background: var(--black); color: #fff; border: none; border-radius: var(--radius-sm); padding: 17px 24px; font-family: 'DM Sans', sans-serif; font-size: 0.92rem; font-weight: 600; cursor: pointer; letter-spacing: 0.04em; transition: all 0.22s; margin-bottom: 12px; }
+.btn-cta:hover { background: var(--black2); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.intro-legal { font-size: 0.72rem; color: var(--txt-light); text-align: center; margin-top: 14px; }
 
-  .question-body {
-    padding: 48px 40px;
-    max-width: 760px;
-    margin: 0 auto;
-    width: 100%;
-    flex: 1;
-  }
-  .question-text {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(1.3rem, 2.5vw, 1.75rem);
-    font-weight: 300;
-    color: var(--marrom);
-    line-height: 1.4;
-    margin-bottom: 10px;
-  }
-  .question-hint {
-    font-size: 0.8rem;
-    color: var(--cinza);
-    margin-bottom: 36px;
-    font-weight: 300;
-    line-height: 1.6;
-  }
+/* MOMENTO */
+#s-momento .page-wrap { text-align: center; }
+.step-label { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+.section-title { font-family: 'Libre Baskerville', serif; font-size: clamp(1.5rem,4vw,2.1rem); font-weight: 700; line-height: 1.25; color: var(--txt-dark); margin-bottom: 10px; }
+.section-title em { font-style: italic; color: var(--gold); }
+.section-sub { font-size: 0.87rem; color: var(--txt-mid); line-height: 1.65; margin-bottom: 36px; }
 
-  .options-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-bottom: 40px;
-  }
-  .option-btn {
-    background: var(--branco);
-    border: 1.5px solid var(--borda);
-    padding: 18px 24px;
-    cursor: pointer;
-    border-radius: 4px;
-    text-align: left;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    transition: all 0.2s;
-    font-family: 'Jost', sans-serif;
-  }
-  .option-btn:hover { border-color: var(--terracota); background: rgba(160,82,45,0.04); }
-  .option-btn.selected { border-color: var(--terracota); background: rgba(160,82,45,0.06); }
-  .option-letter {
-    width: 32px; height: 32px;
-    border-radius: 50%;
-    background: var(--creme);
-    border: 1.5px solid var(--borda);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--terracota);
-    flex-shrink: 0;
-    transition: all 0.2s;
-  }
-  .option-btn.selected .option-letter { background: var(--terracota); color: var(--branco); border-color: var(--terracota); }
-  .option-text-wrap { flex: 1; }
-  .option-main { font-size: 0.92rem; color: var(--texto); font-weight: 400; line-height: 1.4; }
-  .option-sub { font-size: 0.78rem; color: var(--cinza); font-weight: 300; margin-top: 3px; line-height: 1.4; }
+.momento-list { display: flex; flex-direction: column; gap: 14px; text-align: left; }
+.momento-card { background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 22px 22px 22px 20px; cursor: pointer; transition: all 0.22s; display: flex; align-items: flex-start; gap: 18px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+.momento-card::after { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--gold); transform:scaleY(0); transition:transform 0.22s; transform-origin:bottom; border-radius:3px 0 0 3px; }
+.momento-card:hover { border-color: var(--gold); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.momento-card:hover::after { transform: scaleY(1); }
+.m-icon-wrap { width:46px; height:46px; background:var(--gold-pale); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; flex-shrink:0; }
+.m-body { flex:1; }
+.m-tag { font-size:0.6rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:5px; }
+.m-title { font-family:'Libre Baskerville',serif; font-size:1rem; font-weight:700; color:var(--txt-dark); line-height:1.3; margin-bottom:6px; }
+.m-desc { font-size:0.8rem; color:var(--txt-mid); line-height:1.6; }
+.m-chevron { color:var(--gold); font-size:1.2rem; align-self:center; flex-shrink:0; opacity:0.6; transition:opacity 0.2s,transform 0.2s; }
+.momento-card:hover .m-chevron { opacity:1; transform:translateX(3px); }
 
-  .nav-btns { display: flex; gap: 12px; }
+/* PERGUNTAS */
+#s-perguntas .page-wrap { padding-top: 40px; }
+.q-meta { display:flex; align-items:center; justify-content:space-between; margin-bottom:28px; }
+.q-tag { font-size:0.62rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); }
+.q-count { font-size:0.75rem; color:var(--txt-light); }
+.q-title { font-family:'Libre Baskerville',serif; font-size:clamp(1.2rem,3.5vw,1.65rem); font-weight:700; line-height:1.35; color:var(--txt-dark); margin-bottom:8px; }
+.q-divider { width:36px; height:1px; background:var(--gold); opacity:0.5; margin:12px 0 20px; }
+.q-hint { font-size:0.82rem; color:var(--txt-mid); line-height:1.65; margin-bottom:26px; }
 
-  /* ── RESULT ── */
-  #screen-resultado {
-    padding: 0;
-  }
-  .result-hero {
-    background: var(--terracota-deep);
-    padding: 56px 40px;
-    text-align: center;
-    color: var(--branco);
-    position: relative;
-    overflow: hidden;
-  }
-  .result-hero::after {
-    content: '';
-    position: absolute;
-    bottom: -1px; left: 0; right: 0;
-    height: 40px;
-    background: var(--creme);
-    clip-path: ellipse(55% 100% at 50% 100%);
-  }
-  .result-eyebrow {
-    font-size: 0.65rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--terracota-light);
-    margin-bottom: 16px;
-  }
-  .result-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(1.8rem, 4vw, 2.8rem);
-    font-weight: 300;
-    line-height: 1.2;
-    margin-bottom: 10px;
-  }
-  .result-title em { font-style: italic; }
-  .result-sub {
-    font-size: 0.88rem;
-    color: rgba(253,250,245,0.7);
-    max-width: 480px;
-    margin: 0 auto;
-    line-height: 1.7;
-    font-weight: 300;
-  }
+.opts-list { display:flex; flex-direction:column; gap:10px; margin-bottom:32px; }
+.opt { background:var(--white); border:1.5px solid var(--border); border-radius:var(--radius-sm); padding:15px 18px; cursor:pointer; display:flex; align-items:center; gap:15px; transition:all 0.2s; box-shadow:var(--shadow); text-align:left; }
+.opt:hover { border-color:var(--gold-light); box-shadow:var(--shadow-md); }
+.opt.selected { border-color:var(--gold); background:var(--gold-pale); box-shadow:0 0 0 1px var(--gold); }
+.opt-radio { width:20px; height:20px; border-radius:50%; border:2px solid var(--border); flex-shrink:0; display:flex; align-items:center; justify-content:center; transition:all 0.2s; }
+.opt.selected .opt-radio { border-color:var(--gold); background:var(--gold); }
+.opt.selected .opt-radio::after { content:''; display:block; width:7px; height:7px; border-radius:50%; background:#fff; }
+.opt-text { flex:1; }
+.opt-main { font-size:0.9rem; font-weight:500; color:var(--txt-dark); line-height:1.4; }
+.opt.selected .opt-main { font-weight:600; }
+.opt-sub { font-size:0.75rem; color:var(--txt-light); margin-top:3px; line-height:1.4; }
+.opt.selected .opt-sub { color:var(--gold-dark); }
 
-  .result-body {
-    padding: 56px 40px;
-    max-width: 820px;
-    margin: 0 auto;
-    width: 100%;
-  }
+.nav-row { display:flex; gap:10px; }
+.btn-back { background:transparent; border:1.5px solid var(--border); color:var(--txt-mid); padding:14px 22px; border-radius:var(--radius-sm); font-size:0.84rem; font-weight:500; cursor:pointer; transition:all 0.2s; font-family:'DM Sans',sans-serif; white-space:nowrap; }
+.btn-back:hover { border-color:var(--txt-mid); color:var(--txt-dark); }
+.btn-next { flex:1; background:var(--black); color:#fff; border:none; padding:14px 24px; border-radius:var(--radius-sm); font-size:0.9rem; font-weight:600; cursor:pointer; transition:all 0.22s; font-family:'DM Sans',sans-serif; letter-spacing:0.03em; }
+.btn-next:disabled { background:var(--border); color:var(--txt-light); cursor:not-allowed; }
+.btn-next:not(:disabled):hover { background:var(--black2); transform:translateY(-1px); box-shadow:var(--shadow-md); }
 
-  .perfil-box {
-    background: var(--branco);
-    border: 1.5px solid var(--borda);
-    border-left: 4px solid var(--terracota);
-    padding: 32px;
-    border-radius: 4px;
-    margin-bottom: 36px;
-  }
-  .perfil-label {
-    font-size: 0.65rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--terracota);
-    font-weight: 600;
-    margin-bottom: 8px;
-  }
-  .perfil-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.55rem;
-    font-weight: 400;
-    color: var(--marrom);
-    margin-bottom: 14px;
-  }
-  .perfil-text {
-    font-size: 0.88rem;
-    color: var(--texto);
-    line-height: 1.8;
-    font-weight: 300;
-  }
+/* ════════════════════════════════════════
+   SALES PAGE — BLOCOS ALTERNADOS
+════════════════════════════════════════ */
+#sales-page { display:none; }
 
-  .sinais-section { margin-bottom: 36px; }
-  .sinais-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.25rem;
-    font-weight: 400;
-    color: var(--marrom);
-    margin-bottom: 20px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--borda);
-  }
-  .sinal-item {
-    display: flex;
-    gap: 14px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--borda);
-    align-items: flex-start;
-  }
-  .sinal-item:last-child { border-bottom: none; }
-  .sinal-dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: var(--terracota);
-    margin-top: 6px;
-    flex-shrink: 0;
-  }
-  .sinal-text { font-size: 0.87rem; line-height: 1.65; color: var(--texto); font-weight: 300; }
-  .sinal-text strong { font-weight: 500; color: var(--marrom); }
+/* CTA Fixo */
+.sticky-cta { position:fixed; bottom:0; left:0; right:0; background:rgba(255,255,255,0.97); backdrop-filter:blur(10px); border-top:1px solid var(--border); padding:14px 20px; z-index:200; display:flex; align-items:center; justify-content:center; gap:14px; }
+.sticky-text { font-size:0.8rem; color:var(--txt-mid); }
+.sticky-text strong { color:var(--txt-dark); font-weight:600; }
+.btn-wpp-sticky { display:inline-flex; align-items:center; gap:8px; background:var(--green); color:#fff; padding:11px 22px; border-radius:100px; font-size:0.82rem; font-weight:700; text-decoration:none; transition:all 0.2s; white-space:nowrap; font-family:'DM Sans',sans-serif; box-shadow:0 4px 14px rgba(45,155,90,0.3); }
+.btn-wpp-sticky:hover { background:var(--green-dark); transform:translateY(-1px); }
 
-  .caminho-box {
-    background: linear-gradient(135deg, var(--terracota-deep) 0%, var(--terracota) 100%);
-    border-radius: 4px;
-    padding: 36px;
-    color: var(--branco);
-    margin-bottom: 36px;
-  }
-  .caminho-label {
-    font-size: 0.65rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: rgba(253,250,245,0.7);
-    margin-bottom: 12px;
-  }
-  .caminho-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.4rem;
-    font-weight: 300;
-    font-style: italic;
-    margin-bottom: 16px;
-    line-height: 1.3;
-  }
-  .caminho-text {
-    font-size: 0.88rem;
-    line-height: 1.8;
-    color: rgba(253,250,245,0.85);
-    font-weight: 300;
-    margin-bottom: 24px;
-  }
+/* ── BLOCO 1: OFF-WHITE — Hero resultado ── */
+.bloco-offwhite {
+  background: var(--off-white);
+  padding: 68px 24px 60px;
+  text-align: center;
+  position: relative;
+  border-bottom: 1px solid var(--border);
+}
+.bloco-offwhite::before {
+  content:'';
+  position:absolute; top:3px; left:0; right:0; height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--gold-light),var(--gold),transparent);
+}
+.result-tag { display:inline-block; font-size:0.62rem; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold); border:1px solid var(--gold); background:var(--gold-pale); padding:7px 18px; border-radius:100px; margin-bottom:24px; }
+.sales-title { font-family:'Libre Baskerville',serif; font-size:clamp(1.7rem,4.5vw,2.8rem); font-weight:700; line-height:1.2; color:var(--txt-dark); margin:0 auto 16px; max-width:560px; }
+.sales-title em { font-style:italic; color:var(--gold); }
+.sales-sub { font-size:0.95rem; color:var(--txt-mid); max-width:460px; margin:0 auto; line-height:1.75; }
 
-  .cta-section {
-    text-align: center;
-    padding: 20px 0 60px;
-    border-top: 1px solid var(--borda);
-  }
-  .cta-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.5rem;
-    font-weight: 300;
-    color: var(--marrom);
-    margin-bottom: 10px;
-  }
-  .cta-title em { font-style: italic; color: var(--terracota); }
-  .cta-sub {
-    font-size: 0.83rem;
-    color: var(--cinza);
-    margin-bottom: 28px;
-    font-weight: 300;
-    line-height: 1.6;
-  }
-  .cta-wpp {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    background: #25D366;
-    color: #fff;
-    padding: 16px 36px;
-    border-radius: 2px;
-    font-family: 'Jost', sans-serif;
-    font-size: 0.85rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    font-weight: 500;
-    text-decoration: none;
-    transition: all 0.2s;
-    margin-bottom: 14px;
-  }
-  .cta-wpp:hover { background: #1ebd5a; transform: translateY(-1px); }
-  .cta-legal {
-    font-size: 0.72rem;
-    color: var(--cinza);
-    font-weight: 300;
-  }
+/* ── BLOCO 2: PRETO — Vídeo ── */
+.bloco-preto {
+  background: var(--black);
+  padding: 64px 24px;
+}
+.bloco-preto .s-eyebrow { font-size:0.62rem; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
+.bloco-preto .s-title { font-family:'Libre Baskerville',serif; font-size:clamp(1.3rem,3vw,1.75rem); font-weight:700; color:var(--txt-white); line-height:1.3; margin-bottom:10px; }
+.bloco-preto .s-title em { font-style:italic; color:var(--gold); }
+.bloco-preto .s-text { font-size:0.88rem; color:var(--txt-white70); line-height:1.8; }
+.bloco-preto .s-divider { width:36px; height:1px; background:var(--gold); opacity:0.5; margin:12px 0 20px; }
 
-  /* Respostas summary */
-  .respostas-resumo {
-    background: var(--creme-dark);
-    border-radius: 4px;
-    padding: 24px 28px;
-    margin-bottom: 36px;
-  }
-  .resumo-label {
-    font-size: 0.65rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--cinza);
-    margin-bottom: 14px;
-  }
-  .resposta-linha {
-    font-size: 0.82rem;
-    color: var(--texto);
-    line-height: 1.6;
-    padding: 8px 0;
-    border-bottom: 1px solid rgba(160,82,45,0.1);
-    font-weight: 300;
-  }
-  .resposta-linha:last-child { border-bottom: none; }
-  .resposta-linha strong { color: var(--terracota-deep); font-weight: 500; }
+.video-box { background:var(--black2); border:1px solid rgba(255,255,255,0.08); border-radius:var(--radius); aspect-ratio:16/9; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; overflow:hidden; cursor:pointer; position:relative; margin-top:28px; max-width:600px; margin-left:auto; margin-right:auto; }
+.video-box::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 50%,rgba(184,150,62,0.07),transparent 65%); }
+.play-btn { width:64px; height:64px; background:var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center; position:relative; z-index:1; box-shadow:0 4px 24px rgba(184,150,62,0.4); transition:transform 0.2s; }
+.video-box:hover .play-btn { transform:scale(1.08); }
+.play-btn svg { width:24px; height:24px; fill:#fff; margin-left:4px; }
+.video-caption { font-size:0.78rem; color:var(--txt-white45); position:relative; z-index:1; }
 
-  /* Divider */
-  .divider {
-    width: 40px; height: 1px;
-    background: var(--terracota);
-    margin: 0 auto 32px;
-    opacity: 0.5;
-  }
+/* ── BLOCO 3: BEGE — Diagnóstico ── */
+.bloco-bege {
+  background: var(--bege);
+  padding: 64px 24px;
+}
+.bloco-bege .s-eyebrow { font-size:0.62rem; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold-dark); margin-bottom:10px; }
+.bloco-bege .s-title { font-family:'Libre Baskerville',serif; font-size:clamp(1.3rem,3vw,1.75rem); font-weight:700; color:var(--txt-dark); line-height:1.3; margin-bottom:10px; }
+.bloco-bege .s-title em { font-style:italic; color:var(--terra); }
+.bloco-bege .s-text { font-size:0.88rem; color:var(--txt-mid); line-height:1.8; }
+.bloco-bege .s-divider { width:36px; height:1px; background:var(--terra); opacity:0.45; margin:12px 0 20px; }
 
-  @media (max-width: 600px) {
-    .question-body { padding: 32px 20px; }
-    .result-body { padding: 36px 20px; }
-    .questions-header { padding: 24px 20px; }
-    .result-hero { padding: 40px 20px 60px; }
-    .caminho-box { padding: 24px 20px; }
-    .perfil-box { padding: 24px 20px; }
-    .cta-section { padding: 20px 0 40px; }
-  }
+.perfil-card { background:var(--white); border:1.5px solid var(--border); border-left:4px solid var(--gold); border-radius:var(--radius); padding:28px 26px; margin:24px 0; box-shadow:var(--shadow); }
+.perfil-label { font-size:0.6rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:8px; }
+.perfil-title { font-family:'Libre Baskerville',serif; font-size:1.05rem; font-weight:700; color:var(--txt-dark); margin-bottom:10px; }
+.perfil-text { font-size:0.86rem; color:var(--txt-mid); line-height:1.8; }
+
+.respostas-card { background:rgba(255,255,255,0.65); border:1px solid var(--bege-dark); border-radius:var(--radius); padding:22px 24px; margin-bottom:24px; }
+.res-label { font-size:0.6rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--txt-light); margin-bottom:14px; }
+.res-item { padding:10px 0; border-bottom:1px solid var(--bege-dark); font-size:0.83rem; line-height:1.6; color:var(--txt-mid); }
+.res-item:last-child { border-bottom:none; }
+.res-item strong { display:block; color:var(--terra); font-size:0.71rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:3px; }
+
+.sinais-list { display:flex; flex-direction:column; gap:12px; margin-top:24px; }
+.sinal-card { background:var(--white); border:1.5px solid var(--border); border-radius:var(--radius-sm); padding:18px 20px; display:flex; gap:14px; box-shadow:var(--shadow); align-items:flex-start; }
+.sinal-icon { width:34px; height:34px; background:var(--gold-pale); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+.sinal-title { font-size:0.87rem; font-weight:700; color:var(--txt-dark); margin-bottom:5px; line-height:1.3; }
+.sinal-text { font-size:0.8rem; color:var(--txt-mid); line-height:1.7; }
+
+/* ── BLOCO 4: OFF-WHITE — Além do raio-X ── */
+.bloco-offwhite2 {
+  background: var(--off-white);
+  padding: 64px 24px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.bloco-offwhite2 .s-eyebrow { font-size:0.62rem; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
+.bloco-offwhite2 .s-title { font-family:'Libre Baskerville',serif; font-size:clamp(1.3rem,3vw,1.75rem); font-weight:700; color:var(--txt-dark); line-height:1.3; margin-bottom:10px; }
+.bloco-offwhite2 .s-title em { font-style:italic; color:var(--gold); }
+.bloco-offwhite2 .s-text { font-size:0.88rem; color:var(--txt-mid); line-height:1.8; }
+.bloco-offwhite2 .s-divider { width:36px; height:1px; background:var(--gold); opacity:0.5; margin:12px 0 20px; }
+
+.trat-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:28px; max-width:600px; margin-left:auto; margin-right:auto; }
+.trat-card { background:var(--white); border:1.5px solid var(--border); border-radius:var(--radius-sm); padding:20px 18px; transition:border-color 0.2s,box-shadow 0.2s; box-shadow:var(--shadow); }
+.trat-card:hover { border-color:var(--gold-light); box-shadow:var(--shadow-md); }
+.trat-icon { font-size:1.6rem; margin-bottom:10px; display:block; }
+.trat-title { font-family:'Libre Baskerville',serif; font-size:0.92rem; font-weight:700; color:var(--txt-dark); margin-bottom:6px; }
+.trat-text { font-size:0.76rem; color:var(--txt-mid); line-height:1.6; }
+
+/* ── BLOCO 5: TERRACOTA — Antes e depois ── */
+.bloco-terra {
+  background: var(--terra);
+  padding: 64px 24px;
+}
+.bloco-terra .s-eyebrow { font-size:0.62rem; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; color:rgba(255,255,255,0.6); margin-bottom:10px; }
+.bloco-terra .s-title { font-family:'Libre Baskerville',serif; font-size:clamp(1.3rem,3vw,1.75rem); font-weight:700; color:var(--txt-white); line-height:1.3; margin-bottom:10px; }
+.bloco-terra .s-title em { font-style:italic; color:var(--gold-pale); }
+.bloco-terra .s-text { font-size:0.88rem; color:rgba(255,255,255,0.75); line-height:1.8; }
+.bloco-terra .s-divider { width:36px; height:1px; background:rgba(255,255,255,0.35); margin:12px 0 20px; }
+
+.ba-grid { display:flex; flex-direction:column; gap:16px; margin-top:28px; max-width:600px; margin-left:auto; margin-right:auto; }
+.ba-card { background:rgba(255,255,255,0.10); backdrop-filter:blur(4px); border:1px solid rgba(255,255,255,0.18); border-radius:var(--radius); overflow:hidden; }
+.ba-photos { display:grid; grid-template-columns:1fr 1fr; }
+.ba-photo { aspect-ratio:3/4; background:rgba(0,0,0,0.18); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:16px; position:relative; }
+.ba-photo:first-child { border-right:1px solid rgba(255,255,255,0.15); }
+.ba-photo-tag { position:absolute; top:10px; left:10px; font-size:0.6rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; background:rgba(0,0,0,0.4); color:rgba(255,255,255,0.7); padding:4px 10px; border-radius:100px; }
+.ba-photo-tag.after { color:var(--gold-pale); background:rgba(184,150,62,0.35); border:1px solid rgba(212,168,75,0.5); }
+.ba-photo-icon { font-size:2.2rem; opacity:0.25; }
+.ba-photo-caption { font-size:0.7rem; color:rgba(255,255,255,0.45); text-align:center; }
+.ba-result-text { padding:14px 18px; font-size:0.83rem; color:rgba(255,255,255,0.82); line-height:1.55; border-top:1px solid rgba(255,255,255,0.12); }
+.ba-result-text strong { color:var(--txt-white); font-weight:600; }
+
+/* ── BLOCO 6: BRANCO — Depoimentos ── */
+.bloco-branco {
+  background: var(--white);
+  padding: 64px 24px;
+  border-bottom: 1px solid var(--border);
+}
+.bloco-branco .s-eyebrow { font-size:0.62rem; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
+.bloco-branco .s-title { font-family:'Libre Baskerville',serif; font-size:clamp(1.3rem,3vw,1.75rem); font-weight:700; color:var(--txt-dark); line-height:1.3; margin-bottom:10px; }
+.bloco-branco .s-title em { font-style:italic; color:var(--gold); }
+.bloco-branco .s-divider { width:36px; height:1px; background:var(--gold); opacity:0.5; margin:12px 0 20px; }
+
+.depo-list { display:flex; flex-direction:column; gap:14px; margin-top:4px; max-width:600px; margin-left:auto; margin-right:auto; }
+.depo-card { background:var(--off-white); border:1.5px solid var(--border); border-radius:var(--radius); padding:26px 24px; transition:box-shadow 0.2s; }
+.depo-card:hover { box-shadow:var(--shadow-md); }
+.depo-stars { color:var(--gold); font-size:0.88rem; margin-bottom:12px; letter-spacing:0.04em; }
+.depo-text { font-size:0.88rem; color:var(--txt-dark); line-height:1.8; font-style:italic; margin-bottom:18px; font-family:'Libre Baskerville',serif; }
+.depo-author { display:flex; align-items:center; gap:12px; }
+.depo-avatar { width:40px; height:40px; border-radius:50%; background:var(--gold-pale); border:2px solid var(--gold); display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+.depo-name { font-size:0.86rem; font-weight:700; color:var(--txt-dark); }
+.depo-detail { font-size:0.74rem; color:var(--txt-light); margin-top:1px; }
+
+/* ── BLOCO 7: PRETO — Dra + CTA final ── */
+.bloco-preto-final {
+  background: var(--black);
+  padding: 64px 24px 100px;
+}
+.bloco-preto-final .s-eyebrow { font-size:0.62rem; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
+.bloco-preto-final .s-title { font-family:'Libre Baskerville',serif; font-size:clamp(1.3rem,3vw,1.75rem); font-weight:700; color:var(--txt-white); line-height:1.3; margin-bottom:10px; }
+.bloco-preto-final .s-title em { font-style:italic; color:var(--gold); }
+.bloco-preto-final .s-divider { width:36px; height:1px; background:var(--gold); opacity:0.4; margin:12px 0 20px; }
+
+.dra-card { background:var(--black2); border:1px solid var(--border-dark); border-radius:var(--radius); padding:28px 24px; display:flex; gap:20px; align-items:flex-start; box-shadow:0 4px 24px rgba(0,0,0,0.3); max-width:600px; margin:0 auto; }
+.dra-avatar { width:64px; height:64px; border-radius:50%; background:linear-gradient(135deg,var(--terra-dark),var(--terra)); display:flex; align-items:center; justify-content:center; font-size:1.8rem; flex-shrink:0; border:2px solid rgba(200,118,74,0.4); }
+.dra-name { font-family:'Libre Baskerville',serif; font-size:1.05rem; font-weight:700; color:var(--txt-white); margin-bottom:3px; }
+.dra-role { font-size:0.68rem; color:var(--gold); font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:10px; }
+.dra-bio { font-size:0.83rem; color:var(--txt-white70); line-height:1.75; }
+
+.sep-gold { width:60px; height:1px; background:var(--gold); opacity:0.3; margin:52px auto; }
+
+.final-cta-wrap { text-align:center; max-width:480px; margin:0 auto; }
+.final-cta-title { font-family:'Libre Baskerville',serif; font-size:clamp(1.5rem,3.5vw,2.1rem); font-weight:700; color:var(--txt-white); line-height:1.25; margin-bottom:14px; }
+.final-cta-title em { font-style:italic; color:var(--gold); }
+.final-cta-sub { font-size:0.9rem; color:var(--txt-white70); line-height:1.75; margin-bottom:32px; }
+
+.btn-wpp-main { display:inline-flex; align-items:center; gap:12px; background:var(--green); color:#fff; padding:17px 38px; border-radius:var(--radius-sm); font-size:0.95rem; font-weight:700; text-decoration:none; transition:all 0.22s; font-family:'DM Sans',sans-serif; box-shadow:0 6px 24px rgba(45,155,90,0.35); }
+.btn-wpp-main:hover { background:var(--green-dark); transform:translateY(-2px); box-shadow:0 10px 32px rgba(45,155,90,0.45); }
+.final-legal { font-size:0.73rem; color:var(--txt-white45); margin-top:14px; }
+
+/* Containers internos */
+.inner { max-width: 600px; margin: 0 auto; }
+
+/* Mobile */
+@media (max-width:480px){
+  .page-wrap { padding:36px 18px 72px; }
+  .trat-grid { grid-template-columns:1fr; }
+  .sticky-cta { flex-direction:column; gap:8px; text-align:center; }
+  .dra-card { flex-direction:column; gap:14px; }
+  .trust-row { gap:8px; }
+  .bloco-offwhite,.bloco-preto,.bloco-bege,.bloco-offwhite2,.bloco-terra,.bloco-branco,.bloco-preto-final { padding-left:18px; padding-right:18px; }
+}
 </style>
 </head>
 <body>
 
-<!-- HEADER -->
-<header class="header">
-  <div class="logo">
-    Escoliose <span>Academy</span>
-    <span class="logo-sub">Dra. Luziane Mendes</span>
+<div class="gold-line"></div>
+
+<!-- ══════════ QUIZ ══════════ -->
+<div id="quiz-app">
+  <div class="header">
+    <div class="brand">ESCOLIOSE <span class="brand-i">/</span> ACADEMY</div>
+    <div class="brand-sub">Dra. Luziane Mendes</div>
   </div>
-</header>
-<div class="progress-bar-wrap">
-  <div class="progress-bar-fill" id="progressBar"></div>
+  <div class="progress-wrap"><div class="progress-fill" id="pBar"></div></div>
+
+  <!-- INTRO -->
+  <section class="screen active" id="s-intro">
+    <div class="page-wrap">
+      <div class="intro-eyebrow">Diagnóstico gratuito &amp; personalizado</div>
+      <h1 class="intro-title">O que a sua escoliose<br><em>está tentando te dizer?</em></h1>
+      <p class="intro-sub">Responda <strong>5 perguntas</strong> e descubra o perfil clínico do seu caso — com orientação especializada e personalizada para o seu momento.</p>
+      <div class="trust-row">
+        <div class="trust-chip"><span class="ic">⏱</span> Menos de 3 minutos</div>
+        <div class="trust-chip"><span class="ic">🔬</span> Baseado em ciência</div>
+        <div class="trust-chip"><span class="ic">✦</span> 100% gratuito</div>
+      </div>
+      <button class="btn-cta" onclick="goMomento()">▶ &nbsp;Iniciar meu diagnóstico</button>
+      <p class="intro-legal">Nenhum dado é armazenado. Apenas orientação clínica personalizada.</p>
+    </div>
+  </section>
+
+  <!-- MOMENTO -->
+  <section class="screen" id="s-momento">
+    <div class="page-wrap">
+      <div class="step-label">Passo 1 — Seu momento</div>
+      <h2 class="section-title">Qual é o seu <em>momento agora?</em></h2>
+      <p class="section-sub">Escolha o que melhor descreve o que você está vivendo com a escoliose hoje.</p>
+      <div class="momento-list">
+        <div class="momento-card" onclick="escolherMomento('cirurgia')">
+          <div class="m-icon-wrap">🏥</div>
+          <div class="m-body">
+            <div class="m-tag">Urgência</div>
+            <div class="m-title">Estou com cirurgia marcada ou fui indicado(a) para ela</div>
+            <div class="m-desc">Você recebeu uma indicação cirúrgica e está com dúvidas, medos ou querendo explorar outras opções.</div>
+          </div>
+          <div class="m-chevron">›</div>
+        </div>
+        <div class="momento-card" onclick="escolherMomento('dor')">
+          <div class="m-icon-wrap">🌀</div>
+          <div class="m-body">
+            <div class="m-tag">Dor e limitação</div>
+            <div class="m-title">Sofro com dores constantes no dia a dia</div>
+            <div class="m-desc">A dor já interfere na sua rotina, no sono, no trabalho, nos momentos que você ama.</div>
+          </div>
+          <div class="m-chevron">›</div>
+        </div>
+        <div class="momento-card" onclick="escolherMomento('estetica')">
+          <div class="m-icon-wrap">🪞</div>
+          <div class="m-body">
+            <div class="m-tag">Corpo e identidade</div>
+            <div class="m-title">A estética e a assimetria corporal são o meu maior incômodo</div>
+            <div class="m-desc">Você sente o desequilíbrio no corpo — um ombro mais alto, a cintura diferente — e isso afeta como você se vê.</div>
+          </div>
+          <div class="m-chevron">›</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERGUNTAS -->
+  <section class="screen" id="s-perguntas">
+    <div class="page-wrap">
+      <div class="q-meta">
+        <div class="q-tag" id="qTag">Seu momento</div>
+        <div class="q-count" id="qCount">1 de 5</div>
+      </div>
+      <h2 class="q-title" id="qTitle"></h2>
+      <div class="q-divider"></div>
+      <p class="q-hint" id="qHint"></p>
+      <div class="opts-list" id="qOpts"></div>
+      <div class="nav-row">
+        <button class="btn-back" id="btnBack" onclick="voltar()">← Voltar</button>
+        <button class="btn-next" id="btnNext" onclick="avancar()" disabled>Próxima →</button>
+      </div>
+    </div>
+  </section>
 </div>
 
-<!-- SCREEN 1: INTRO -->
-<section class="screen active" id="screen-intro">
-  <p class="intro-eyebrow">Diagnóstico Personalizado Gratuito</p>
-  <h1 class="intro-title">O que a sua escoliose<br><em><strong>está tentando te dizer?</strong></em></h1>
-  <p class="intro-sub">Em menos de 3 minutos, você vai entender melhor o seu corpo — e descobrir qual é o próximo passo mais inteligente para o seu caso.</p>
-  <div class="intro-badges">
-    <span class="badge">✦ 100% gratuito</span>
-    <span class="badge">✦ Baseado em ciência</span>
-    <span class="badge">✦ Resultado imediato</span>
-  </div>
-  <button class="btn-primary" onclick="goToMomento()">Começar meu diagnóstico →</button>
-</section>
+<!-- ══════════ SALES PAGE ══════════ -->
+<div id="sales-page">
 
-<!-- SCREEN 2: SELEÇÃO DE MOMENTO -->
-<section class="screen" id="screen-momento">
-  <div class="section-header">
-    <h2>Qual é o seu<br><em>momento agora?</em></h2>
-    <p>Escolha o que melhor descreve o que você está vivendo com a sua escoliose neste momento.</p>
+  <!-- CTA Fixo -->
+  <div class="sticky-cta">
+    <div class="sticky-text"><strong>Pronto(a) para dar o próximo passo?</strong> Fale com a Dra. Luziane.</div>
+    <a href="#" id="wppSticky" class="btn-wpp-sticky" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Avaliar meu diagnóstico
+    </a>
   </div>
 
-  <div class="momento-grid">
-    <div class="momento-card" onclick="selecionarMomento('cirurgia')">
-      <span class="momento-icon">🏥</span>
-      <div class="momento-tag">Urgência</div>
-      <div class="momento-title">Estou com cirurgia marcada ou fui indicado(a) para ela</div>
-      <div class="momento-desc">Você recebeu uma indicação cirúrgica e está com dúvidas, medos ou querendo explorar outras opções antes de tomar uma decisão.</div>
-    </div>
-
-    <div class="momento-card" onclick="selecionarMomento('dor')">
-      <span class="momento-icon">🌀</span>
-      <div class="momento-tag">Dor e limitação</div>
-      <div class="momento-title">Sofro com dores constantes no dia a dia</div>
-      <div class="momento-desc">A dor já interfere na sua rotina, no sono, no trabalho, nos momentos que você ama. E você quer entender como tratar isso de forma mais inteligente.</div>
-    </div>
-
-    <div class="momento-card" onclick="selecionarMomento('estetica')">
-      <span class="momento-icon">🪞</span>
-      <div class="momento-tag">Corpo e identidade</div>
-      <div class="momento-title">A estética e a assimetria corporal são o meu maior incômodo</div>
-      <div class="momento-desc">Você sente o desequilíbrio no seu corpo — um ombro mais alto, a cintura diferente — e isso afeta como você se vê e se sente.</div>
+  <!-- BLOCO 1 · OFF-WHITE · Hero -->
+  <div class="bloco-offwhite">
+    <div class="inner" style="text-align:center;">
+      <div class="result-tag">✦ Seu diagnóstico personalizado</div>
+      <h1 class="sales-title" id="sTitle">Você merece uma <em>decisão informada</em></h1>
+      <p class="sales-sub" id="sSub"></p>
     </div>
   </div>
-</section>
 
-<!-- SCREEN 3: PERGUNTAS -->
-<section class="screen" id="screen-perguntas">
-  <div class="questions-header">
-    <div class="momento-label" id="qh-label">Seu momento</div>
-    <h2 id="qh-title">Vamos entender melhor o seu caso</h2>
-    <div class="q-counter" id="q-counter">Pergunta 1 de 5</div>
-  </div>
-  <div class="question-body">
-    <div class="question-text" id="q-text"></div>
-    <div class="question-hint" id="q-hint"></div>
-    <div class="options-list" id="q-options"></div>
-    <div class="nav-btns">
-      <button class="btn-secondary" id="btn-back" onclick="voltarPergunta()">← Voltar</button>
-      <button class="btn-primary" id="btn-next" onclick="avancarPergunta()" disabled>Próxima →</button>
+  <!-- BLOCO 2 · PRETO · Vídeo -->
+  <div class="bloco-preto">
+    <div class="inner">
+      <div class="s-eyebrow">Mensagem especial</div>
+      <h2 class="s-title">Uma mensagem da <em>Dra. Luziane Mendes</em></h2>
+      <div class="s-divider"></div>
+      <p class="s-text">Assista ao vídeo abaixo e entenda por que o seu caso tem solução — e por que o caminho certo começa com informação.</p>
+      <div class="video-box">
+        <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <div class="video-caption">Vídeo da Dra. Luziane Mendes será inserido aqui</div>
+      </div>
     </div>
   </div>
-</section>
 
-<!-- SCREEN 4: RESULTADO -->
-<section class="screen" id="screen-resultado">
-  <div class="result-hero">
-    <div class="result-eyebrow">Seu Diagnóstico Personalizado</div>
-    <h2 class="result-title" id="r-title">Resultado</h2>
-    <p class="result-sub" id="r-sub"></p>
-  </div>
-
-  <div class="result-body">
-    <div class="perfil-box">
-      <div class="perfil-label">Seu perfil clínico</div>
-      <div class="perfil-title" id="r-perfil-title"></div>
-      <div class="perfil-text" id="r-perfil-text"></div>
-    </div>
-
-    <div class="respostas-resumo">
-      <div class="resumo-label">Suas respostas</div>
-      <div id="r-respostas"></div>
-    </div>
-
-    <div class="sinais-section">
-      <div class="sinais-title">O que suas respostas revelam sobre o seu corpo</div>
-      <div id="r-sinais"></div>
-    </div>
-
-    <div class="cta-section" id="cta-anchor">
-      <div class="divider"></div>
-      <div class="cta-title">Pronto(a) para resolver esse problema?</div>
-      <div class="cta-sub">Quero te entregar a possibilidade de tratar a causa e não só os sintomas.<br><br>Compartilhe seu diagnóstico com a Dra. Luziane Mendes e descubra gratuitamente qual método é mais adequado para o seu caso.</div>
-      <br>
-      <a href="#" id="wpp-link" class="cta-wpp" target="_blank">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        Quero avaliar meu diagnóstico
-      </a>
-      <div class="cta-legal">Nenhum compromisso. Atendimento humanizado e gratuito.</div>
+  <!-- BLOCO 3 · BEGE · Diagnóstico -->
+  <div class="bloco-bege">
+    <div class="inner">
+      <div class="s-eyebrow">Seu perfil clínico</div>
+      <h2 class="s-title">O que suas respostas <em>revelam</em></h2>
+      <div class="s-divider"></div>
+      <div class="perfil-card">
+        <div class="perfil-label">Perfil identificado</div>
+        <div class="perfil-title" id="sPerfilTitle"></div>
+        <div class="perfil-text" id="sPerfilText"></div>
+      </div>
+      <div class="respostas-card">
+        <div class="res-label">Suas respostas</div>
+        <div id="sRespostas"></div>
+      </div>
+      <div class="sinais-list" id="sSinais"></div>
     </div>
   </div>
-</section>
+
+  <!-- BLOCO 4 · OFF-WHITE · Além do raio-X -->
+  <div class="bloco-offwhite2">
+    <div class="inner">
+      <div class="s-eyebrow">Por que tratar agora</div>
+      <h2 class="s-title">A escoliose vai além <em>do raio-X</em></h2>
+      <div class="s-divider"></div>
+      <p class="s-text">Ela afeta o corpo, o movimento, a respiração, a autoestima e a qualidade de vida. O tratamento certo cuida de tudo isso.</p>
+      <div class="trat-grid">
+        <div class="trat-card"><span class="trat-icon">🫁</span><div class="trat-title">Respiração</div><div class="trat-text">Em algumas curvas, a rotação das vértebras pode reduzir o espaço do tórax. Exercícios respiratórios específicos fazem parte do tratamento.</div></div>
+        <div class="trat-card"><span class="trat-icon">⚖️</span><div class="trat-title">Equilíbrio postural</div><div class="trat-text">Ombros, quadril e tronco podem ser reequilibrados com protocolo específico e consistente.</div></div>
+        <div class="trat-card"><span class="trat-icon">💪</span><div class="trat-title">Fortalecimento</div><div class="trat-text">Músculos fortalecidos de acordo com a sua curva ajudam a sustentar a coluna.</div></div>
+        <div class="trat-card"><span class="trat-icon">🧠</span><div class="trat-title">Consciência corporal</div><div class="trat-text">Aprender a habitar o corpo de forma diferente é o primeiro passo para uma mudança real.</div></div>
+        <div class="trat-card"><span class="trat-icon">🪞</span><div class="trat-title">Estética e identidade</div><div class="trat-text">Assimetrias visíveis podem ser trabalhadas com exercícios específicos. Postura é presença.</div></div>
+        <div class="trat-card"><span class="trat-icon">📉</span><div class="trat-title">Controle da progressão</div><div class="trat-text">Tratamento conservador específico pode reduzir e estabilizar a progressão da curva.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCO 7 · PRETO · Dra + CTA -->
+  <div class="bloco-preto-final">
+    <div class="inner">
+      <div class="s-eyebrow">Quem vai avaliar seu caso</div>
+      <h2 class="s-title">Dra. <em>Luziane Mendes</em></h2>
+      <div class="s-divider"></div>
+      <div class="dra-card">
+        <div class="dra-avatar">👩‍⚕️</div>
+        <div>
+          <div class="dra-name">Dra. Luziane Mendes</div>
+          <div class="dra-role">Fisioterapeuta · CREFITO 240610-F · Criadora da Escoliose Academy</div>
+          <div class="dra-bio">Fisioterapeuta formada pela UFBA em 2017, com formação no Método S4D (Scoliosis 4D Brazilian Method) pelo Instituto Escoliose Brasil em 2023. Já atendeu mais de 4.000 pacientes. Trabalha com o tratamento conservador da escoliose seguindo as diretrizes da SOSORT, com um método que reúne mais de 20 anos de evidência científica. Criou a Escoliose Academy, que vai além do raio-X e cuida do corpo, do movimento, da respiração e da identidade de quem tem escoliose.</div>
+        </div>
+      </div>
+
+      <div class="sep-gold"></div>
+
+      <div class="final-cta-wrap">
+        <div class="final-cta-title">Pronto(a) para resolver<br><em>esse problema?</em></div>
+        <p class="final-cta-sub">Quero te entregar a possibilidade de tratar a causa e não só os sintomas. Compartilhe seu diagnóstico com a Dra. Luziane Mendes e descubra gratuitamente qual método é mais adequado para o seu caso.</p>
+        <a href="#" id="wppMain" class="btn-wpp-main" target="_blank">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Quero avaliar meu diagnóstico
+        </a>
+        <div class="final-legal">Nenhum compromisso. Atendimento humanizado e gratuito.</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /sales-page -->
 
 <script>
-// ══════════════════════════════════════════════
-// CONFIG WHATSAPP — substitua pelo número real
-// ══════════════════════════════════════════════
-const WHATSAPP_NUMBER = "5571986810482";
+const WPP = "5571986810482";
 
-// ══════════════════════════════════════════════
-// BANCO DE PERGUNTAS
-// ══════════════════════════════════════════════
-const perguntas = {
+const banco = {
   cirurgia: {
-    label: "Cirurgia marcada",
-    headerTitle: "Antes de qualquer decisão, entenda o seu corpo",
-    perguntas: [
-      {
-        texto: "Como você ficou sabendo que precisaria de cirurgia?",
-        hint: "Entender o caminho até aqui nos ajuda a compreender melhor o seu caso.",
-        opcoes: [
-          { letra: "A", main: "Meu ortopedista indicou após ver o raio-X", sub: "Com base no grau da curva ou progressão" },
-          { letra: "B", main: "A dor ficou insuportável e o médico disse que não tem outra opção", sub: "Situação clínica severa" },
-          { letra: "C", main: "Já ouvi falar de cirurgia há anos, mas só agora foi formalmente indicado(a)", sub: "Processo longo de acompanhamento" },
-          { letra: "D", main: "Recebi a indicação, mas ainda não entendi bem o motivo", sub: "Falta de clareza sobre o diagnóstico" }
-        ],
-        peso: "informativo"
-      },
-      {
-        texto: "Qual é a sua maior preocupação em relação à cirurgia?",
-        hint: "Não existe resposta certa ou errada — queremos entender o que está pesando mais para você.",
-        opcoes: [
-          { letra: "A", main: "Tenho medo dos riscos e complicações", sub: "Anestesia, infecção, resultados imprevisíveis" },
-          { letra: "B", main: "Tenho medo de que não resolva a dor de verdade", sub: "E ter passado por tudo isso sem melhora" },
-          { letra: "C", main: "Tenho medo da recuperação longa e das limitações", sub: "Trabalho, família, rotina" },
-          { letra: "D", main: "Quero explorar se existe alternativa conservadora antes", sub: "Exercícios, fisioterapia especializada" }
-        ],
-        peso: "emocional"
-      },
-      {
-        texto: "Você já fez algum tratamento conservador específico para escoliose?",
-        hint: "Tratamentos genéricos de coluna são diferentes de protocolos específicos para escoliose.",
-        opcoes: [
-          { letra: "A", main: "Nunca fiz nada específico para escoliose", sub: "Apenas recebi o diagnóstico" },
-          { letra: "B", main: "Fiz fisioterapia convencional, mas sem foco em escoliose", sub: "Melhora parcial ou temporária" },
-          { letra: "C", main: "Fiz Pilates ou exercícios, mas sem protocolo direcionado", sub: "Atividade física geral" },
-          { letra: "D", main: "Fiz tratamento específico (Schroth, SEAS, ou similar)", sub: "Com profissional especializado em escoliose" }
-        ],
-        peso: "historico"
-      },
-      {
-        texto: "Qual é o grau da sua curva, se você sabe?",
-        hint: "Se não souber exatamente, escolha a opção mais próxima da sua situação.",
-        opcoes: [
-          { letra: "A", main: "Abaixo de 40 graus (Cobb)", sub: "Curva moderada" },
-          { letra: "B", main: "Entre 40 e 50 graus", sub: "Limítrofe para indicação cirúrgica" },
-          { letra: "C", main: "Acima de 50 graus", sub: "Curva severa" },
-          { letra: "D", main: "Não sei / não recebi essa informação claramente", sub: "Diagnóstico pouco explicado" }
-        ],
-        peso: "clinico"
-      },
-      {
-        texto: "Como você se sente emocionalmente com tudo isso?",
-        hint: "O impacto emocional faz parte do diagnóstico e merece atenção.",
-        opcoes: [
-          { letra: "A", main: "Assustado(a) e com muita ansiedade", sub: "Difícil dormir, penso nisso constantemente" },
-          { letra: "B", main: "Resignado(a) — sinto que não tenho escolha", sub: "Já aceitei que vai acontecer" },
-          { letra: "C", main: "Determinado(a) a encontrar alternativas", sub: "Não aceito uma resposta só" },
-          { letra: "D", main: "Confuso(a) — ainda estou processando tudo", sub: "Muita informação ao mesmo tempo" }
-        ],
-        peso: "emocional"
-      }
+    tag: "Cirurgia marcada",
+    qs: [
+      { t: "Como você ficou sabendo que precisaria de cirurgia?", h: "Entender o caminho até aqui nos ajuda a compreender melhor o seu caso.", ops: [
+        { m: "Meu ortopedista indicou após ver o raio-X", s: "Com base no grau da curva ou progressão" },
+        { m: "A dor ficou insuportável e o médico disse que não tem outra opção", s: "Situação clínica severa" },
+        { m: "Já ouvi falar de cirurgia há anos, mas só agora foi formalmente indicado(a)", s: "Processo longo de acompanhamento" },
+        { m: "Recebi a indicação, mas ainda não entendi bem o motivo", s: "Falta de clareza sobre o diagnóstico" }
+      ]},
+      { t: "Qual é a sua maior preocupação em relação à cirurgia?", h: "Não existe resposta certa ou errada — queremos entender o que está pesando mais para você.", ops: [
+        { m: "Tenho medo dos riscos e complicações", s: "Anestesia, infecção, resultados imprevisíveis" },
+        { m: "Tenho medo de que não resolva a dor de verdade", s: "E ter passado por tudo isso sem melhora" },
+        { m: "Tenho medo da recuperação longa e das limitações", s: "Trabalho, família, rotina" },
+        { m: "Quero explorar se existe alternativa conservadora antes", s: "Exercícios, fisioterapia especializada" }
+      ]},
+      { t: "Você já fez algum tratamento conservador específico para escoliose?", h: "Tratamentos genéricos de coluna são diferentes de protocolos específicos para escoliose.", ops: [
+        { m: "Nunca fiz nada específico para escoliose", s: "Apenas recebi o diagnóstico" },
+        { m: "Fiz fisioterapia convencional, mas sem foco em escoliose", s: "Melhora parcial ou temporária" },
+        { m: "Fiz Pilates ou exercícios, mas sem protocolo direcionado", s: "Atividade física geral" },
+        { m: "Fiz tratamento específico (Schroth, SEAS, ou similar)", s: "Com profissional especializado em escoliose" }
+      ]},
+      { t: "Qual é o grau da sua curva, se você sabe?", h: "Se não souber exatamente, escolha a opção mais próxima da sua situação.", ops: [
+        { m: "Abaixo de 40 graus (Cobb)", s: "Curva moderada" },
+        { m: "Entre 40 e 50 graus", s: "Limítrofe para indicação cirúrgica" },
+        { m: "Acima de 50 graus", s: "Curva severa" },
+        { m: "Não sei / não recebi essa informação claramente", s: "Diagnóstico pouco explicado" }
+      ]},
+      { t: "Como você se sente emocionalmente com tudo isso?", h: "O impacto emocional faz parte do diagnóstico e merece atenção.", ops: [
+        { m: "Assustado(a) e com muita ansiedade", s: "Difícil dormir, penso nisso constantemente" },
+        { m: "Resignado(a) — sinto que não tenho escolha", s: "Já aceitei que vai acontecer" },
+        { m: "Determinado(a) a encontrar alternativas", s: "Não aceito uma resposta só" },
+        { m: "Confuso(a) — ainda estou processando tudo", s: "Muita informação ao mesmo tempo" }
+      ]}
     ]
   },
-
   dor: {
-    label: "Dor constante",
-    headerTitle: "Vamos entender de onde vem essa dor",
-    perguntas: [
-      {
-        texto: "Onde você sente dor com mais frequência?",
-        hint: "A localização da dor nos ajuda a entender quais estruturas estão mais sobrecarregadas.",
-        opcoes: [
-          { letra: "A", main: "Lombar — parte baixa das costas", sub: "Região que mais sofre pressão nas curvas" },
-          { letra: "B", main: "Torácica — região do meio das costas e costelas", sub: "Frequente em curvas com rotação vertebral" },
-          { letra: "C", main: "Cervical — pescoço, ombros e cabeça", sub: "Tensão muscular compensatória" },
-          { letra: "D", main: "Em vários pontos ao mesmo tempo", sub: "Dor difusa, difícil de localizar" }
-        ],
-        peso: "clinico"
-      },
-      {
-        texto: "Como a dor costuma aparecer?",
-        hint: "O padrão da dor revela muito sobre o que está acontecendo na sua coluna.",
-        opcoes: [
-          { letra: "A", main: "Piora ao longo do dia, especialmente sentada ou em pé por muito tempo", sub: "Relacionada à sobrecarga postural" },
-          { letra: "B", main: "Aparece de forma aguda e intensa, às vezes sem motivo claro", sub: "Pode indicar compressão nervosa ou espasmo" },
-          { letra: "C", main: "É constante, como uma pressão ou tensão que nunca passa", sub: "Dor de fundo crônica" },
-          { letra: "D", main: "Piora em certas posições ou movimentos específicos", sub: "Relacionada à mecânica da curva" }
-        ],
-        peso: "clinico"
-      },
-      {
-        texto: "A dor já interferiu em quais áreas da sua vida?",
-        hint: "Queremos entender o impacto real, não apenas físico.",
-        opcoes: [
-          { letra: "A", main: "No trabalho — dificuldade de me concentrar ou manter postura", sub: "Produtividade e presença afetadas" },
-          { letra: "B", main: "No sono — acordo com dor ou não consigo dormir bem", sub: "Ciclo de tensão e falta de descanso" },
-          { letra: "C", main: "Nas atividades que amo — parei exercícios, lazer, hobbies", sub: "Perda de qualidade de vida" },
-          { letra: "D", main: "Em tudo — a dor está presente em praticamente todos os momentos", sub: "Impacto generalizado na rotina" }
-        ],
-        peso: "qualidade_vida"
-      },
-      {
-        texto: "Você já tentou algum tratamento para essa dor?",
-        hint: "O histórico de tratamentos revela muito sobre o que ainda não foi endereçado.",
-        opcoes: [
-          { letra: "A", main: "Analgésicos e anti-inflamatórios — aliviam temporariamente", sub: "Tratamento sintomático sem resolução" },
-          { letra: "B", main: "Fisioterapia convencional — melhora parcial", sub: "Sem abordagem específica para escoliose" },
-          { letra: "C", main: "Tentei várias coisas e nada resolveu de forma duradoura", sub: "Frustração com resultados" },
-          { letra: "D", main: "Ainda não tratei — estou buscando orientação agora", sub: "Primeiro passo em busca de solução" }
-        ],
-        peso: "historico"
-      },
-      {
-        texto: "O que você mais deseja recuperar com o tratamento certo?",
-        hint: "Sua resposta vai orientar o melhor caminho para o seu caso.",
-        opcoes: [
-          { letra: "A", main: "Dormir bem e acordar sem dor", sub: "Recuperar o descanso e a energia" },
-          { letra: "B", main: "Poder trabalhar e me concentrar sem dor", sub: "Recuperar funcionalidade e desempenho" },
-          { letra: "C", main: "Voltar a me exercitar e me mover com liberdade", sub: "Recuperar movimento e prazer" },
-          { letra: "D", main: "Simplesmente parar de sofrer — viver sem esse peso constante", sub: "Qualidade de vida plena" }
-        ],
-        peso: "motivacao"
-      }
+    tag: "Dor constante",
+    qs: [
+      { t: "Onde você sente dor com mais frequência?", h: "A localização da dor nos ajuda a entender quais estruturas estão mais sobrecarregadas.", ops: [
+        { m: "Lombar — parte baixa das costas", s: "Região que mais sofre pressão nas curvas" },
+        { m: "Torácica — região do meio das costas e costelas", s: "Frequente em curvas com rotação vertebral" },
+        { m: "Cervical — pescoço, ombros e cabeça", s: "Tensão muscular compensatória" },
+        { m: "Em vários pontos ao mesmo tempo", s: "Dor difusa, difícil de localizar" }
+      ]},
+      { t: "Como a dor costuma aparecer?", h: "O padrão da dor revela muito sobre o que está acontecendo na sua coluna.", ops: [
+        { m: "Piora ao longo do dia, especialmente sentada ou em pé por muito tempo", s: "Relacionada à sobrecarga postural" },
+        { m: "Aparece de forma aguda e intensa, às vezes sem motivo claro", s: "Pode indicar compressão nervosa ou espasmo" },
+        { m: "É constante, como uma pressão ou tensão que nunca passa", s: "Dor de fundo crônica" },
+        { m: "Piora em certas posições ou movimentos específicos", s: "Relacionada à mecânica da curva" }
+      ]},
+      { t: "A dor já interferiu em quais áreas da sua vida?", h: "Queremos entender o impacto real, não apenas físico.", ops: [
+        { m: "No trabalho — dificuldade de me concentrar ou manter postura", s: "Produtividade e presença afetadas" },
+        { m: "No sono — acordo com dor ou não consigo dormir bem", s: "Ciclo de tensão e falta de descanso" },
+        { m: "Nas atividades que amo — parei exercícios, lazer, hobbies", s: "Perda de qualidade de vida" },
+        { m: "Em tudo — a dor está presente em praticamente todos os momentos", s: "Impacto generalizado na rotina" }
+      ]},
+      { t: "Você já tentou algum tratamento para essa dor?", h: "O histórico de tratamentos revela muito sobre o que ainda não foi endereçado.", ops: [
+        { m: "Analgésicos e anti-inflamatórios — aliviam temporariamente", s: "Tratamento sintomático sem resolução" },
+        { m: "Fisioterapia convencional — melhora parcial", s: "Sem abordagem específica para escoliose" },
+        { m: "Tentei várias coisas e nada resolveu de forma duradoura", s: "Frustração com resultados" },
+        { m: "Ainda não tratei — estou buscando orientação agora", s: "Primeiro passo em busca de solução" }
+      ]},
+      { t: "O que você mais deseja recuperar com o tratamento certo?", h: "Sua resposta vai orientar o melhor caminho para o seu caso.", ops: [
+        { m: "Dormir bem e acordar sem dor", s: "Recuperar o descanso e a energia" },
+        { m: "Poder trabalhar e me concentrar sem dor", s: "Recuperar funcionalidade e desempenho" },
+        { m: "Voltar a me exercitar e me mover com liberdade", s: "Recuperar movimento e prazer" },
+        { m: "Simplesmente parar de sofrer — viver sem esse peso constante", s: "Qualidade de vida plena" }
+      ]}
     ]
   },
-
   estetica: {
-    label: "Estética e assimetria",
-    headerTitle: "Seu corpo merece ser visto e compreendido",
-    perguntas: [
-      {
-        texto: "O que você percebe de diferente no seu corpo que mais te incomoda?",
-        hint: "Essas assimetrias têm origem na estrutura da curva — e muitas são modificáveis com o trabalho certo.",
-        opcoes: [
-          { letra: "A", main: "Um ombro claramente mais alto que o outro", sub: "Desnivelamento de cintura escapular" },
-          { letra: "B", main: "Uma região do tronco mais proeminente de um lado", sub: "Saliência costal — sinal de rotação vertebral (giba)" },
-          { letra: "C", main: "Cintura assimétrica — um lado mais marcado que o outro", sub: "Desnivelamento pélvico ou lombar" },
-          { letra: "D", main: "Sinto que meu tronco é desviado ou inclinado para um lado", sub: "Desequilíbrio global do tronco" }
-        ],
-        peso: "clinico"
-      },
-      {
-        texto: "Como isso afeta a sua autoestima e autoconfiança?",
-        hint: "A escoliose tem um impacto profundo na identidade corporal. Você não está sozinho(a) nessa.",
-        opcoes: [
-          { letra: "A", main: "Evito espelhos, fotos ou roupas que mostrem a assimetria", sub: "Relação difícil com a própria imagem" },
-          { letra: "B", main: "Sinto vergonha em determinadas situações — praia, academia, roupas", sub: "Restrição de experiências de vida" },
-          { letra: "C", main: "A assimetria me incomoda, mas consigo lidar na maior parte do tempo", sub: "Incômodo moderado" },
-          { letra: "D", main: "Sei que existe, mas o que mais quero é melhorar a postura e o porte", sub: "Foco em presença e equilíbrio" }
-        ],
-        peso: "emocional"
-      },
-      {
-        texto: "Há quanto tempo você convive com essa percepção do seu corpo?",
-        hint: "Entender o tempo de convivência ajuda a definir expectativas realistas de melhora.",
-        opcoes: [
-          { letra: "A", main: "Desde a adolescência — cresci com isso", sub: "Longo processo de adaptação corporal" },
-          { letra: "B", main: "Percebi nos últimos 2 a 5 anos", sub: "Pode estar associado a progressão da curva" },
-          { letra: "C", main: "Notei recentemente — após gravidez, sedentarismo ou mudança de postura", sub: "Fator desencadeante identificado" },
-          { letra: "D", main: "Sempre soube, mas nunca busquei tratar", sub: "Diagnóstico antigo sem abordagem" }
-        ],
-        peso: "historico"
-      },
-      {
-        texto: "Você já fez algum trabalho corporal com foco em postura e alinhamento?",
-        hint: "",
-        opcoes: [
-          { letra: "A", main: "Pilates ou yoga — com melhora parcial de postura", sub: "Atividade geral sem protocolo específico" },
-          { letra: "B", main: "Musculação — fortalecimento geral, mas sem foco na curva", sub: "Pode criar compensações sem orientação" },
-          { letra: "C", main: "Fisioterapia postural — alguma melhora, mas sem resultado estético duradouro", sub: "Abordagem sem especificidade para escoliose" },
-          { letra: "D", main: "Ainda não comecei nada — esse é meu primeiro passo", sub: "Início da jornada" }
-        ],
-        peso: "historico"
-      },
-      {
-        texto: "O que você espera alcançar com um tratamento específico para escoliose?",
-        hint: "Suas expectativas são o ponto de partida para um plano personalizado.",
-        opcoes: [
-          { letra: "A", main: "Reduzir visivelmente a assimetria — ombros, cintura, tronco", sub: "Transformação estética real" },
-          { letra: "B", main: "Melhorar minha postura e meu porte no dia a dia", sub: "Presença e confiança corporal" },
-          { letra: "C", main: "Fortalecer o corpo e me sentir mais segura nos movimentos", sub: "Funcionalidade e estabilidade" },
-          { letra: "D", main: "Entender meu corpo de verdade — saber o que fazer e o que evitar", sub: "Consciência e autonomia corporal" }
-        ],
-        peso: "motivacao"
-      }
+    tag: "Estética e assimetria",
+    qs: [
+      { t: "O que você percebe de diferente no seu corpo que mais te incomoda?", h: "Essas assimetrias têm origem na estrutura da curva — e muitas são modificáveis com o trabalho certo.", ops: [
+        { m: "Um ombro claramente mais alto que o outro", s: "Desnivelamento de cintura escapular" },
+        { m: "Uma região do tronco mais proeminente de um lado", s: "Saliência costal — sinal de rotação vertebral (giba)" },
+        { m: "Cintura assimétrica — um lado mais marcado que o outro", s: "Desnivelamento pélvico ou lombar" },
+        { m: "Sinto que meu tronco é desviado ou inclinado para um lado", s: "Desequilíbrio global do tronco" }
+      ]},
+      { t: "Como isso afeta a sua autoestima e autoconfiança?", h: "A escoliose tem um impacto profundo na identidade corporal. Você não está sozinho(a) nessa.", ops: [
+        { m: "Evito espelhos, fotos ou roupas que mostrem a assimetria", s: "Relação difícil com a própria imagem" },
+        { m: "Sinto vergonha em determinadas situações — praia, academia, roupas", s: "Restrição de experiências de vida" },
+        { m: "A assimetria me incomoda, mas consigo lidar na maior parte do tempo", s: "Incômodo moderado" },
+        { m: "Sei que existe, mas o que mais quero é melhorar a postura e o porte", s: "Foco em presença e equilíbrio" }
+      ]},
+      { t: "Há quanto tempo você convive com essa percepção do seu corpo?", h: "Entender o tempo de convivência ajuda a definir expectativas realistas de melhora.", ops: [
+        { m: "Desde a adolescência — cresci com isso", s: "Longo processo de adaptação corporal" },
+        { m: "Percebi nos últimos 2 a 5 anos", s: "Pode estar associado a progressão da curva" },
+        { m: "Notei recentemente — após gravidez, sedentarismo ou mudança de postura", s: "Fator desencadeante identificado" },
+        { m: "Sempre soube, mas nunca busquei tratar", s: "Diagnóstico antigo sem abordagem" }
+      ]},
+      { t: "Você já fez algum trabalho corporal com foco em postura e alinhamento?", h: "", ops: [
+        { m: "Pilates ou yoga — com melhora parcial de postura", s: "Atividade geral sem protocolo específico" },
+        { m: "Musculação — fortalecimento geral, mas sem foco na curva", s: "Pode criar compensações sem orientação" },
+        { m: "Fisioterapia postural — alguma melhora, mas sem resultado estético duradouro", s: "Abordagem sem especificidade para escoliose" },
+        { m: "Ainda não comecei nada — esse é meu primeiro passo", s: "Início da jornada" }
+      ]},
+      { t: "O que você espera alcançar com um tratamento específico para escoliose?", h: "Suas expectativas são o ponto de partida para um plano personalizado.", ops: [
+        { m: "Reduzir visivelmente a assimetria — ombros, cintura, tronco", s: "Transformação estética real" },
+        { m: "Melhorar minha postura e meu porte no dia a dia", s: "Presença e confiança corporal" },
+        { m: "Fortalecer o corpo e me sentir mais seguro(a) nos movimentos", s: "Funcionalidade e estabilidade" },
+        { m: "Entender meu corpo de verdade — saber o que fazer e o que evitar", s: "Consciência e autonomia corporal" }
+      ]}
     ]
   }
 };
 
-// ══════════════════════════════════════════════
-// RESULTADOS POR MOMENTO
-// ══════════════════════════════════════════════
 const resultados = {
   cirurgia: {
-    heroTitle: "Você merece uma <em>decisão informada</em>",
-    heroSub: "Seu diagnóstico revela que existe muito a ser explorado antes de qualquer decisão definitiva sobre cirurgia.",
+    title: "Você merece uma <em>decisão informada</em>",
+    sub: "Seu diagnóstico revela que existe muito a ser explorado antes de qualquer decisão definitiva sobre cirurgia.",
     perfilTitle: "Paciente em momento de decisão crítica",
     perfilText: "Você está em um dos momentos mais delicados que alguém com escoliose pode enfrentar. A indicação cirúrgica traz uma mistura de medo, dúvida e desejo de controle sobre o próprio corpo. O que seu diagnóstico revela é que você precisa — antes de tudo — de informação clara, humanizada e tecnicamente responsável para tomar a melhor decisão para o seu caso.",
     sinais: [
-      { titulo: "A curva e o grau importam", texto: "<strong>Abaixo de 45-50 graus,</strong> a literatura científica ainda aponta o tratamento conservador intensivo como uma opção legítima — especialmente quando nunca foi realizado de forma específica e estruturada para escoliose." },
-      { titulo: "Tratamento conservador não é 'deixar como está'", texto: "Protocolos como <strong>Schroth e SEAS</strong> são reconhecidos internacionalmente por reduzir progressão, melhorar função e, em alguns casos, adiar ou substituir a cirurgia. Se você nunca passou por eles, essa informação é fundamental." },
-      { titulo: "A decisão é sua", texto: "Nenhum profissional sério vai prometer que a cirurgia pode ser evitada — mas todo paciente tem o direito de compreender <strong>todas as alternativas disponíveis</strong> antes de decidir." },
-      { titulo: "Medo é um sinal para buscar mais informação", texto: "O medo que você sente não é fraqueza — é inteligência emocional sinalizando que você precisa de <strong>mais clareza, mais suporte e um olhar especializado</strong> antes de prosseguir." }
-    ],
-    caminhoTitle: "O seu próximo passo mais inteligente",
-    caminhoText: "Antes de qualquer decisão sobre cirurgia, você merece uma avaliação conservadora especializada e honesta. Na Escoliose Academy, trabalhamos com uma abordagem baseada em ciência para ajudar você a entender seu caso em profundidade — e tomar a decisão mais consciente para o seu corpo e para a sua vida.",
-    ctaSub: "Envie seu diagnóstico para a Dra. Luziane Mendes. Vamos avaliar juntas o seu caso, sem julgamento e com toda a clareza que você merece."
+      { ic:"📐", t:"A curva e o grau importam", x:"O grau da curva, a idade e a fase de crescimento mudam as opções de tratamento. Em muitos casos, as diretrizes da SOSORT consideram o tratamento conservador específico uma opção a ser avaliada, principalmente quando ele nunca foi feito de forma estruturada." },
+      { ic:"🔄", t:"Tratamento conservador não é 'deixar como está'", x:"Métodos de exercícios específicos para escoliose, como o Método S4D, são usados para ajudar a controlar a progressão da curva e melhorar a função, sempre com acompanhamento. Se você nunca fez um tratamento assim, vale conhecer essa possibilidade antes de decidir." },
+      { ic:"⚖️", t:"A decisão é sua", x:"Nenhum profissional sério vai prometer que a cirurgia pode ser evitada — mas todo paciente tem o direito de compreender todas as alternativas disponíveis antes de decidir." },
+      { ic:"💡", t:"Medo é um sinal para buscar mais informação", x:"O medo que você sente não é fraqueza — é inteligência emocional sinalizando que você precisa de mais clareza, mais suporte e um olhar especializado antes de prosseguir." }
+    ]
   },
-
   dor: {
-    heroTitle: "Sua dor tem <em>origem e tem solução</em>",
-    heroSub: "Seu diagnóstico indica que você está em um ciclo de dor que pode ser interrompido com a abordagem certa.",
+    title: "Sua dor tem <em>origem e tem solução</em>",
+    sub: "Seu diagnóstico indica que você está em um ciclo de dor que pode ser interrompido com a abordagem certa.",
     perfilTitle: "Paciente com dor funcional relacionada à mecânica da curva",
-    perfilText: "A dor que você sente não é aleatória. Ela tem origem na forma como a sua coluna distribui a carga ao longo do dia — e é intensificada por músculos que trabalham de forma assimétrica para compensar o desvio vertebral. O bom notícia é que dor funcional tem abordagem. E a abordagem certa muda tudo.",
+    perfilText: "A dor que você sente não é aleatória. Ela tem origem na forma como a sua coluna distribui a carga ao longo do dia — e é intensificada por músculos que trabalham de forma assimétrica para compensar o desvio vertebral. A boa notícia é que dor funcional tem abordagem. E a abordagem certa muda tudo.",
     sinais: [
-      { titulo: "Dor crônica na escoliose é tratável", texto: "A dor na escoliose raramente tem origem em lesão estrutural aguda. Na maioria das vezes, ela é resultado de <strong>sobrecarga muscular assimétrica</strong> — e responde muito bem ao fortalecimento e ao realinhamento postural específico." },
-      { titulo: "Analgésicos não resolvem o problema", texto: "Medicamentos aliviam o sintoma, mas não endereçam a <strong>causa mecânica da dor</strong>. Sem trabalhar a musculatura e o padrão de movimento, o ciclo de dor continua." },
-      { titulo: "Cada region da coluna pede um protocolo diferente", texto: "Dor lombar, torácica e cervical têm mecanismos diferentes na escoliose. Um tratamento eficaz precisa ser <strong>individualizado para onde sua curva está e como ela se comporta</strong>." },
-      { titulo: "Você pode recuperar a qualidade de vida", texto: "Dormir bem, trabalhar sem dor, se mover com liberdade — essas não são expectativas irreais. São resultados que pacientes com escoliose alcançam todos os dias com o <strong>protocolo certo e o acompanhamento especializado</strong>." }
-    ],
-    caminhoTitle: "Pare de tratar o sintoma. Trate a causa.",
-    caminhoText: "Na Escoliose Academy, o protocolo de trabalho é construído sobre a mecânica da sua curva específica — não sobre dor lombar genérica. Com fortalecimento direcionado, consciência corporal e reeducação do movimento, você pode interromper o ciclo de dor e recuperar o que perdeu.",
-    ctaSub: "Compartilhe seu diagnóstico com a Dra. Luziane Mendes e descubra qual abordagem faz mais sentido para o seu caso."
+      { ic:"🎯", t:"Dor crônica na escoliose é tratável", x:"A dor na escoliose costuma estar ligada à forma como a coluna e os músculos lidam com a carga do dia a dia. Por isso, muitas vezes ela pode melhorar com exercícios específicos e orientação postural, depois de uma avaliação do seu caso." },
+      { ic:"💊", t:"Analgésicos aliviam, mas não tratam a causa", x:"Medicamentos podem aliviar o sintoma, mas sozinhos não trabalham a causa mecânica da dor. Sem cuidar da musculatura e do padrão de movimento, a dor tende a voltar. Não suspenda nenhum medicamento sem falar com o seu médico." },
+      { ic:"📍", t:"Cada região da coluna pede um protocolo diferente", x:"Dor lombar, torácica e cervical têm mecanismos diferentes na escoliose. Um tratamento eficaz precisa ser individualizado para onde sua curva está e como ela se comporta." },
+      { ic:"🌱", t:"Você pode recuperar a qualidade de vida", x:"Dormir melhor, trabalhar com menos dor e se mover com mais liberdade são objetivos possíveis para muitas pessoas com escoliose, com o tratamento adequado e acompanhamento." }
+    ]
   },
-
   estetica: {
-    heroTitle: "Seu corpo pode ser <em>mais equilibrado</em>",
-    heroSub: "Seu diagnóstico revela que as assimetrias que você vê têm origem estrutural — e muitas são responsivas ao trabalho específico.",
+    title: "Seu corpo pode ser <em>mais equilibrado</em>",
+    sub: "Seu diagnóstico revela que as assimetrias que você vê têm origem estrutural — e muitas são responsivas ao trabalho específico.",
     perfilTitle: "Paciente com foco em identidade corporal e equilíbrio postural",
     perfilText: "Você não está sendo vaidoso(a) ao se preocupar com a forma como seu corpo aparece. A assimetria que você enxerga no espelho é real, tem base estrutural, e interfere na sua confiança, na sua presença e na sua relação com o próprio corpo. Isso merece atenção clínica séria — não normalização.",
     sinais: [
-      { titulo: "Assimetria não é só visual — é funcional", texto: "O desequilíbrio que você vê no espelho reflete uma <strong>distribuição assimétrica de carga</strong> ao longo da coluna. Trabalhar esse equilíbrio melhora tanto a estética quanto a função." },
-      { titulo: "A saliência costal tem solução funcional", texto: "A proeminência de um lado do tronco — que muitas pacientes chamam de 'corcova' — é resultado da <strong>rotação vertebral</strong>. Com exercícios específicos de desrotação, é possível reduzir visivelmente essa saliência." },
-      { titulo: "Pilates e musculação sozinhos não são suficientes", texto: "Exercícios gerais fortalecem, mas sem um protocolo específico para a curva, podem <strong>reforçar padrões assimétricos</strong> ao invés de corrigi-los. A especificidade é tudo." },
-      { titulo: "Consciência corporal muda a postura — e a presença", texto: "Quando você aprende a habitar seu corpo de forma diferente — a sentir os pontos de desequilíbrio e a corrigi-los ativamente — a melhora é visível. <strong>Postura é presença.</strong> E isso é transformador." }
-    ],
-    caminhoTitle: "Estética real começa com estrutura real",
-    caminhoText: "Na Escoliose Academy, trabalhamos a curva na sua origem — rotação vertebral, desequilíbrio muscular, padrão postural. O resultado é um corpo mais equilibrado, uma postura mais ereta e uma confiança que vem de dentro para fora.",
-    ctaSub: "Envie seu diagnóstico para a Dra. Luziane Mendes e descubra o que é possível para o seu caso."
+      { ic:"👁️", t:"Assimetria não é só visual, é funcional", x:"O desequilíbrio que você vê no espelho reflete uma distribuição assimétrica de carga ao longo da coluna. Trabalhar esse equilíbrio pode ajudar tanto na estética quanto na função." },
+      { ic:"🔀", t:"A saliência costal pode ser trabalhada", x:"A proeminência de um lado do tronco, que muitas pessoas chamam de giba, está ligada à rotação das vértebras. Exercícios específicos de desrotação trabalham essa região, e a resposta varia de pessoa para pessoa." },
+      { ic:"⚠️", t:"Exercício geral é diferente de exercício específico", x:"Pilates e musculação fortalecem o corpo, mas não foram pensados para a escoliose. Sem um protocolo feito para a sua curva, eles podem não trabalhar a assimetria. Por isso, a especificidade faz diferença." },
+      { ic:"✨", t:"Consciência corporal muda a postura e a presença", x:"Quando você aprende a sentir os pontos de desequilíbrio do seu corpo e a corrigi-los ativamente, a melhora pode aparecer na postura e na forma como você se sente. Postura é presença." }
+    ]
   }
 };
 
-// ══════════════════════════════════════════════
-// STATE
-// ══════════════════════════════════════════════
-let momentoAtual = null;
-let perguntaAtual = 0;
-let respostas = [];
-let selectedOption = null;
+let momento=null, qi=0, resp=[], sel=null;
 
-// ══════════════════════════════════════════════
-// NAVIGATION
-// ══════════════════════════════════════════════
-function goToMomento() {
-  setScreen('screen-momento');
-  setProgress(10);
+function setProg(p){ document.getElementById('pBar').style.width=p+'%'; }
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function goMomento(){ showScreen('s-momento'); setProg(8); window.scrollTo(0,0); }
+
+function escolherMomento(m){
+  momento=m; qi=0; resp=[]; sel=null;
+  renderQ(); showScreen('s-perguntas'); window.scrollTo(0,0);
 }
 
-function selecionarMomento(momento) {
-  momentoAtual = momento;
-  respostas = [];
-  perguntaAtual = 0;
-  selectedOption = null;
-  renderPergunta();
-  setScreen('screen-perguntas');
-}
-
-function renderPergunta() {
-  const dados = perguntas[momentoAtual];
-  const q = dados.perguntas[perguntaAtual];
-  const total = dados.perguntas.length;
-
-  document.getElementById('qh-label').textContent = dados.label;
-  document.getElementById('qh-title').textContent = dados.headerTitle;
-  document.getElementById('q-counter').textContent = `Pergunta ${perguntaAtual + 1} de ${total}`;
-  document.getElementById('q-text').textContent = q.texto;
-  document.getElementById('q-hint').textContent = q.hint;
-
-  const opts = document.getElementById('q-options');
-  opts.innerHTML = '';
-  q.opcoes.forEach((op, i) => {
-    const btn = document.createElement('button');
-    btn.className = 'option-btn';
-    btn.innerHTML = `
-      <div class="option-letter">${op.letra}</div>
-      <div class="option-text-wrap">
-        <div class="option-main">${op.main}</div>
-        ${op.sub ? `<div class="option-sub">${op.sub}</div>` : ''}
-      </div>
-    `;
-    // Restore selected if going back
-    if (respostas[perguntaAtual] && respostas[perguntaAtual].index === i) {
-      btn.classList.add('selected');
-      selectedOption = i;
-    }
-    btn.addEventListener('click', () => selectOption(i, btn, op));
-    opts.appendChild(btn);
+function renderQ(){
+  const d=banco[momento], q=d.qs[qi], total=d.qs.length;
+  document.getElementById('qTag').textContent=d.tag;
+  document.getElementById('qCount').textContent=`${qi+1} de ${total}`;
+  document.getElementById('qTitle').textContent=q.t;
+  document.getElementById('qHint').textContent=q.h;
+  const ol=document.getElementById('qOpts');
+  ol.innerHTML='';
+  q.ops.forEach((op,i)=>{
+    const btn=document.createElement('button');
+    btn.className='opt'+(resp[qi]!==undefined&&resp[qi].i===i?' selected':'');
+    btn.innerHTML=`<div class="opt-radio"></div><div class="opt-text"><div class="opt-main">${op.m}</div>${op.s?`<div class="opt-sub">${op.s}</div>`:''}</div>`;
+    btn.addEventListener('click',()=>pickOpt(i,op.m,btn));
+    ol.appendChild(btn);
   });
-
-  const nextBtn = document.getElementById('btn-next');
-  nextBtn.textContent = perguntaAtual === total - 1 ? 'Ver meu diagnóstico →' : 'Próxima →';
-  nextBtn.disabled = respostas[perguntaAtual] === undefined || respostas[perguntaAtual] === null;
-
-  document.getElementById('btn-back').style.display = perguntaAtual === 0 ? 'none' : 'inline-block';
-
-  const progress = 10 + ((perguntaAtual / total) * 70);
-  setProgress(progress);
+  const nx=document.getElementById('btnNext');
+  nx.textContent=qi===total-1?'Ver meu diagnóstico →':'Próxima →';
+  nx.disabled=resp[qi]===undefined||resp[qi]===null;
+  document.getElementById('btnBack').style.display=qi===0?'none':'inline-block';
+  sel=resp[qi]!==undefined?resp[qi].i:null;
+  setProg(8+((qi/total)*75));
 }
 
-function selectOption(index, btnEl, op) {
-  document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+function pickOpt(i,text,btnEl){
+  document.querySelectorAll('.opt').forEach(b=>b.classList.remove('selected'));
   btnEl.classList.add('selected');
-  selectedOption = index;
-  respostas[perguntaAtual] = { index, texto: op.main, letra: op.letra };
-  document.getElementById('btn-next').disabled = false;
+  sel=i; resp[qi]={i,text};
+  document.getElementById('btnNext').disabled=false;
 }
 
-function avancarPergunta() {
-  if (selectedOption === null && (respostas[perguntaAtual] === undefined || respostas[perguntaAtual] === null)) return;
-  const total = perguntas[momentoAtual].perguntas.length;
-  if (perguntaAtual < total - 1) {
-    perguntaAtual++;
-    // Restore selectedOption from saved answer if it exists
-    selectedOption = respostas[perguntaAtual] !== undefined ? respostas[perguntaAtual].index : null;
-    renderPergunta();
-    window.scrollTo(0, 0);
-  } else {
-    mostrarResultado();
-  }
+function avancar(){
+  if(sel===null&&(resp[qi]===undefined||resp[qi]===null))return;
+  const total=banco[momento].qs.length;
+  if(qi<total-1){ qi++; sel=resp[qi]!==undefined?resp[qi].i:null; renderQ(); window.scrollTo(0,0); }
+  else{ mostrarResultado(); }
 }
 
-function voltarPergunta() {
-  if (perguntaAtual > 0) {
-    perguntaAtual--;
-    selectedOption = respostas[perguntaAtual] ? respostas[perguntaAtual].index : null;
-    renderPergunta();
-  } else {
-    setScreen('screen-momento');
-    setProgress(10);
-  }
+function voltar(){
+  if(qi>0){ qi--; sel=resp[qi]!==undefined?resp[qi].i:null; renderQ(); }
+  else{ showScreen('s-momento'); setProg(8); }
+  window.scrollTo(0,0);
 }
 
-// ══════════════════════════════════════════════
-// RESULTADO
-// ══════════════════════════════════════════════
-function mostrarResultado() {
-  setProgress(100);
-  const r = resultados[momentoAtual];
-  const qs = perguntas[momentoAtual].perguntas;
-
-  document.getElementById('r-title').innerHTML = r.heroTitle;
-  document.getElementById('r-sub').textContent = r.heroSub;
-  document.getElementById('r-perfil-title').textContent = r.perfilTitle;
-  document.getElementById('r-perfil-text').textContent = r.perfilText;
-
-  // Respostas
-  const resDiv = document.getElementById('r-respostas');
-  resDiv.innerHTML = respostas.map((res, i) => `
-    <div class="resposta-linha">
-      <strong>${qs[i].texto.replace('?','')}</strong><br>
-      ${res.letra}. ${res.texto}
-    </div>
-  `).join('');
-
-  // Sinais
-  const sinaisDiv = document.getElementById('r-sinais');
-  sinaisDiv.innerHTML = r.sinais.map(s => `
-    <div class="sinal-item">
-      <div class="sinal-dot"></div>
-      <div class="sinal-text"><strong>${s.titulo}.</strong> ${s.texto}</div>
-    </div>
-  `).join('');
-
-  document.getElementById('r-caminho-title').textContent = r.caminhoTitle;
-  document.getElementById('r-caminho-text').textContent = r.caminhoText;
-  document.getElementById('r-cta-sub').textContent = r.ctaSub;
-
-  // WhatsApp link com mensagem personalizada
-  const msg = buildWhatsAppMsg(r.perfilTitle, qs);
-  document.getElementById('wpp-link').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-
-  setScreen('screen-resultado');
-  window.scrollTo(0, 0);
+function mostrarResultado(){
+  setProg(100);
+  const r=resultados[momento], qs=banco[momento].qs;
+  document.getElementById('sTitle').innerHTML=r.title;
+  document.getElementById('sSub').textContent=r.sub;
+  document.getElementById('sPerfilTitle').textContent=r.perfilTitle;
+  document.getElementById('sPerfilText').textContent=r.perfilText;
+  document.getElementById('sRespostas').innerHTML=resp.map((res,i)=>
+    `<div class="res-item"><strong>${qs[i].t}</strong>${res.text}</div>`).join('');
+  document.getElementById('sSinais').innerHTML=r.sinais.map(s=>
+    `<div class="sinal-card"><div class="sinal-icon">${s.ic}</div><div><div class="sinal-title">${s.t}</div><div class="sinal-text">${s.x}</div></div></div>`).join('');
+  const msg=buildMsg(r.perfilTitle,qs);
+  const url=`https://wa.me/${WPP}?text=${encodeURIComponent(msg)}`;
+  document.getElementById('wppSticky').href=url;
+  document.getElementById('wppMain').href=url;
+  document.getElementById('quiz-app').style.display='none';
+  document.getElementById('sales-page').style.display='block';
+  window.scrollTo(0,0);
 }
 
-function buildWhatsAppMsg(perfil, qs) {
-  let msg = `Olá, Dra. Luziane! 👋\n\nFiz o diagnóstico personalizado da Escoliose Academy e gostaria de enviar meus resultados.\n\n`;
-  msg += `*Meu momento:* ${perguntas[momentoAtual].label}\n`;
-  msg += `*Perfil identificado:* ${perfil}\n\n`;
-  msg += `*Minhas respostas:*\n`;
-  respostas.forEach((res, i) => {
-    msg += `• ${qs[i].texto.replace('?','')}: ${res.letra}. ${res.texto}\n`;
-  });
-  msg += `\nGostaria de receber uma avaliação do meu caso. Obrigada!`;
-  return msg;
-}
-
-// ══════════════════════════════════════════════
-// HELPERS
-// ══════════════════════════════════════════════
-function setScreen(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  const target = document.getElementById(id);
-  target.classList.add('active');
-}
-
-function setProgress(pct) {
-  document.getElementById('progressBar').style.width = pct + '%';
+function buildMsg(perfil,qs){
+  let m=`Olá, Dra. Luziane! 👋\n\nFiz o diagnóstico personalizado da Escoliose Academy.\n\n`;
+  m+=`*Meu momento:* ${banco[momento].tag}\n*Perfil identificado:* ${perfil}\n\n*Minhas respostas:*\n`;
+  resp.forEach((res,i)=>{ m+=`• ${qs[i].t.replace('?','')}: ${res.text}\n`; });
+  m+=`\nGostaria de receber uma avaliação do meu caso. Obrigado(a)!`;
+  return m;
 }
 </script>
 </body>
