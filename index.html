@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Diagnóstico Escoliose | Dra. Luziane Mendes</title>
+<title>Teste Escoliose | Dra. Luziane Mendes</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
 
@@ -327,7 +327,139 @@ body { font-family: 'DM Sans', sans-serif; background: var(--off-white); color: 
   .trust-row { gap:8px; }
   .bloco-offwhite,.bloco-preto,.bloco-bege,.bloco-offwhite2,.bloco-terra,.bloco-branco,.bloco-preto-final { padding-left:18px; padding-right:18px; }
 }
+
+/* ════════════════════════════════════════
+   DESIGN v5 — visual limpo (fonte sans única, cartões claros, botão dourado fixo)
+════════════════════════════════════════ */
+:root {
+  --bg:        #F8F5EF;
+  --ink:       #1D2129;
+  --ink-mid:   #62666E;
+  --ink-light: #9A9CA2;
+  --line:      #E4DED3;
+  --line-soft: #EEEAE2;
+  --accent:    #DDB04B;
+  --accent-dk: #B8902F;
+  --accent-pale:#F7EDD5;
+  --radius:    18px;
+  --radius-sm: 18px;
+  --shadow:    none;
+  --shadow-md: 0 1px 0 rgba(0,0,0,0.06);
+  --gold:      var(--accent-dk);
+  --gold-light:var(--accent);
+  --gold-pale: var(--accent-pale);
+  --off-white: var(--bg);
+  --txt-dark:  var(--ink);
+  --txt-mid:   var(--ink-mid);
+  --txt-light: var(--ink-light);
+  --border:    var(--line);
+}
+body, button, a { font-family:'Sora', ui-sans-serif, system-ui, sans-serif !important; }
+body { background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; }
+.intro-title, .section-title, .q-title, .m-title, .sales-title, .s-title, .perfil-title, .trat-title, .dra-name, .final-cta-title, .depo-text { font-family:'Sora', ui-sans-serif, system-ui, sans-serif !important; font-weight:400 !important; letter-spacing:-0.02em; }
+em { font-style:normal !important; }
+
+.screen { animation:fadeIn 0.3s ease forwards; }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+/* Topo */
+.gold-line { display:none; }
+.header { position:sticky; top:0; background:rgba(248,245,239,0.88); backdrop-filter:blur(10px); border-bottom:none; padding:16px 56px; text-align:center; }
+.brand { font-size:0.78rem; font-weight:600; letter-spacing:0.3em; }
+.brand-i { color:var(--accent); }
+.brand-sub { font-size:0.62rem; letter-spacing:0.16em; color:var(--ink-light); }
+.hdr-back { position:absolute; left:14px; top:50%; transform:translateY(-50%); width:36px; height:36px; border:none; background:transparent; border-radius:50%; color:var(--ink-mid); font-size:1.35rem; line-height:1; cursor:pointer; display:none; }
+.hdr-back:hover { background:var(--line-soft); }
+.progress-wrap { position:sticky; top:62px; height:2px; background:var(--line-soft); }
+.progress-fill { height:2px; background:var(--accent); }
+
+/* Telas */
+.page-wrap { max-width:560px; padding:28px 20px 140px; }
+#s-intro .page-wrap, #s-momento .page-wrap { text-align:left; padding-top:28px; }
+.intro-eyebrow, .step-label { display:inline-block; font-size:0.66rem; font-weight:600; letter-spacing:0.14em; color:var(--accent-dk); background:var(--accent-pale); padding:6px 12px; border-radius:100px; margin-bottom:18px; }
+.intro-title { font-size:clamp(1.9rem,6.5vw,2.4rem); line-height:1.08; margin-bottom:14px; color:var(--ink); }
+.intro-title em, .section-title em, .sales-title em, .s-title em, .final-cta-title em { color:var(--ink) !important; font-weight:600; }
+.intro-sub { font-size:0.95rem; color:var(--ink-mid); line-height:1.6; margin:0 0 28px; max-width:none; }
+.trust-row { justify-content:flex-start; margin-bottom:28px; }
+.trust-chip { background:#fff; border:1px solid var(--line); font-size:0.75rem; padding:8px 14px; }
+.intro-legal { text-align:left; }
+
+/* Botão principal dourado, fixo no rodapé */
+.btn-cta { position:fixed; left:20px; right:20px; bottom:18px; width:auto; max-width:520px; margin:0 auto; z-index:150; background:var(--accent); color:var(--ink); border-radius:22px; padding:18px 24px; font-size:0.95rem; font-weight:500; letter-spacing:0; box-shadow:0 1px 0 rgba(0,0,0,0.06), 0 10px 30px rgba(248,245,239,0.9); }
+.btn-cta:hover { background:#E5BC5C; transform:none; box-shadow:0 1px 0 rgba(0,0,0,0.06); }
+#s-intro:not(.active) .btn-cta { display:none; }
+
+/* Momento */
+.section-title { font-size:clamp(1.55rem,5.5vw,1.85rem); line-height:1.15; margin-bottom:8px; }
+.section-sub { font-style:italic; font-size:0.86rem; color:var(--ink-mid); margin-bottom:24px; }
+.momento-list { gap:10px; }
+.momento-card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px 20px; box-shadow:none; gap:14px; align-items:center; }
+.momento-card::after { display:none; }
+.momento-card:hover { border-color:#C9C2B5; box-shadow:none; transform:none; }
+.m-icon-wrap { width:40px; height:40px; background:var(--bg); border-radius:12px; font-size:1.25rem; }
+.m-tag { font-size:0.62rem; letter-spacing:0.14em; color:var(--accent-dk); }
+.m-title { font-size:0.95rem; font-weight:500 !important; line-height:1.35; margin-bottom:4px; letter-spacing:-0.01em; }
+.m-desc { font-size:0.78rem; color:var(--ink-mid); }
+.m-chevron { width:22px; height:22px; border-radius:50%; border:1px solid var(--line); background:var(--bg); font-size:0; opacity:1; }
+.momento-card:hover .m-chevron { transform:none; }
+
+/* Perguntas */
+#s-perguntas .page-wrap { padding-top:28px; }
+.q-meta { display:none; }
+.q-title { font-size:clamp(1.45rem,5.2vw,1.65rem); line-height:1.2; margin-bottom:8px; }
+.q-divider { display:none; }
+.q-hint { font-style:italic; font-size:0.86rem; color:var(--ink-mid); margin-bottom:24px; }
+.q-hint:empty { display:none; }
+.opts-list { gap:10px; }
+.opt { background:#fff; border:1px solid var(--line); border-radius:18px; padding:16px 20px; box-shadow:none; gap:14px; }
+.opt:hover { border-color:#C9C2B5; box-shadow:none; }
+.opt-radio { order:2; width:24px; height:24px; border:1px solid var(--line); background:var(--bg); }
+.opt-text { order:1; }
+.opt-main { font-size:0.94rem; font-weight:500; }
+.opt-sub { font-size:0.76rem; color:var(--ink-light); }
+.opt.selected { background:#fff; border-color:var(--ink); box-shadow:none; }
+.opt.selected .opt-main { font-weight:500; }
+.opt.selected .opt-sub { color:var(--ink-mid); }
+.opt.selected .opt-radio { background:var(--accent); border-color:var(--accent); }
+.opt.selected .opt-radio::after { background:var(--ink); width:8px; height:8px; }
+.nav-row { display:none; }
+
+/* Página de resultado */
+.bloco-offwhite, .bloco-bege, .bloco-offwhite2, .bloco-branco { background:var(--bg); border:none; padding:44px 20px; }
+.bloco-bege, .bloco-branco { background:#fff; }
+.bloco-offwhite { padding-top:40px; text-align:left !important; }
+.bloco-offwhite .inner { text-align:left !important; }
+.bloco-offwhite::before { display:none; }
+.result-tag { background:var(--accent-pale); border:none; color:var(--accent-dk); letter-spacing:0.14em; font-size:0.64rem; padding:6px 12px; }
+.sales-title { font-size:clamp(1.8rem,6.2vw,2.3rem); line-height:1.1; margin:0 0 14px; max-width:none; }
+.sales-sub { margin:0; max-width:none; font-size:0.95rem; color:var(--ink-mid); line-height:1.6; }
+.s-eyebrow { color:var(--accent-dk) !important; letter-spacing:0.14em !important; }
+.s-title { font-size:clamp(1.35rem,4.8vw,1.6rem) !important; line-height:1.2 !important; color:var(--ink) !important; }
+.bloco-preto-final .s-title, .bloco-preto-final .s-title em, .final-cta-title, .final-cta-title em, .dra-name { color:#fff !important; }
+.s-divider { display:none; }
+.perfil-card, .sinal-card, .trat-card, .respostas-card { background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:none; }
+.bloco-bege .perfil-card, .bloco-bege .sinal-card, .bloco-bege .respostas-card { background:var(--bg); }
+.perfil-card { border-left:1px solid var(--line); }
+.perfil-label, .res-label { color:var(--accent-dk); letter-spacing:0.14em; }
+.perfil-title { font-size:1.08rem; }
+.res-item { border-bottom:1px solid var(--line-soft); }
+.res-item strong { color:var(--ink); text-transform:none; letter-spacing:0; font-size:0.78rem; font-weight:600; }
+.sinal-icon { background:var(--accent-pale); border-radius:12px; }
+.sinal-title { font-weight:600; }
+.trat-card:hover { border-color:#C9C2B5; box-shadow:none; }
+.trat-title { font-size:0.95rem; font-weight:500 !important; }
+.bloco-preto-final { background:var(--ink); padding:52px 20px 120px; }
+.dra-card { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.10); border-radius:18px; box-shadow:none; }
+.dra-avatar { background:var(--accent); border:none; }
+.dra-role { color:var(--accent); letter-spacing:0.1em; }
+.sep-gold { background:var(--accent); }
+.btn-wpp-main { border-radius:22px; padding:18px 30px; font-weight:600; box-shadow:none; }
+.btn-wpp-main:hover { box-shadow:none; }
+.sticky-cta { background:rgba(248,245,239,0.94); border-top:1px solid var(--line); }
+.btn-wpp-sticky { border-radius:22px; box-shadow:none; font-weight:600; }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -336,6 +468,7 @@ body { font-family: 'DM Sans', sans-serif; background: var(--off-white); color: 
 <!-- ══════════ QUIZ ══════════ -->
 <div id="quiz-app">
   <div class="header">
+    <button class="hdr-back" id="hdrBack" onclick="headerBack()" aria-label="Voltar">‹</button>
     <div class="brand">ESCOLIOSE <span class="brand-i">/</span> ACADEMY</div>
     <div class="brand-sub">Dra. Luziane Mendes</div>
   </div>
@@ -344,15 +477,15 @@ body { font-family: 'DM Sans', sans-serif; background: var(--off-white); color: 
   <!-- INTRO -->
   <section class="screen active" id="s-intro">
     <div class="page-wrap">
-      <div class="intro-eyebrow">Diagnóstico gratuito &amp; personalizado</div>
+      <div class="intro-eyebrow">Teste gratuito &amp; personalizado</div>
       <h1 class="intro-title">O que a sua escoliose<br><em>está tentando te dizer?</em></h1>
-      <p class="intro-sub">Responda <strong>5 perguntas</strong> e descubra o perfil clínico do seu caso — com orientação especializada e personalizada para o seu momento.</p>
+      <p class="intro-sub">Responda <strong>5 perguntas</strong> e entenda melhor o seu momento, com uma orientação personalizada.</p>
       <div class="trust-row">
         <div class="trust-chip"><span class="ic">⏱</span> Menos de 3 minutos</div>
         <div class="trust-chip"><span class="ic">🔬</span> Baseado em ciência</div>
         <div class="trust-chip"><span class="ic">✦</span> 100% gratuito</div>
       </div>
-      <button class="btn-cta" onclick="goMomento()">▶ &nbsp;Iniciar meu diagnóstico</button>
+      <button class="btn-cta" onclick="goMomento()">▶ &nbsp;Iniciar meu teste</button>
       <p class="intro-legal">Nenhum dado é armazenado. Apenas orientação clínica personalizada.</p>
     </div>
   </section>
@@ -422,37 +555,40 @@ body { font-family: 'DM Sans', sans-serif; background: var(--off-white); color: 
     <div class="sticky-text"><strong>Pronto(a) para dar o próximo passo?</strong> Fale com a Dra. Luziane.</div>
     <a href="#" id="wppSticky" class="btn-wpp-sticky" target="_blank">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-      Avaliar meu diagnóstico
+      Avaliar meu resultado
     </a>
   </div>
 
   <!-- BLOCO 1 · OFF-WHITE · Hero -->
   <div class="bloco-offwhite">
     <div class="inner" style="text-align:center;">
-      <div class="result-tag">✦ Seu diagnóstico personalizado</div>
+      <div class="result-tag">✦ Seu resultado personalizado</div>
+      <div style="font-size:0.74rem;color:var(--txt-light);margin:-4px 0 14px;">Este resultado é indicativo e não substitui uma avaliação clínica.</div>
       <h1 class="sales-title" id="sTitle">Você merece uma <em>decisão informada</em></h1>
       <p class="sales-sub" id="sSub"></p>
     </div>
   </div>
 
   <!-- BLOCO 2 · PRETO · Vídeo -->
+  <!-- OCULTO em 15/12/2026 a pedido da CEO: volta quando o vídeo da Dra. estiver pronto.
   <div class="bloco-preto">
     <div class="inner">
       <div class="s-eyebrow">Mensagem especial</div>
       <h2 class="s-title">Uma mensagem da <em>Dra. Luziane Mendes</em></h2>
       <div class="s-divider"></div>
-      <p class="s-text">Assista ao vídeo abaixo e entenda por que o seu caso tem solução — e por que o caminho certo começa com informação.</p>
+      <p class="s-text">Assista ao vídeo abaixo e entenda por que o seu caso tem tratamento, e por que esse tratamento começa com informação.</p>
       <div class="video-box">
         <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="video-caption">Vídeo da Dra. Luziane Mendes será inserido aqui</div>
       </div>
     </div>
   </div>
+  FIM DO BLOCO 2 OCULTO -->
 
   <!-- BLOCO 3 · BEGE · Diagnóstico -->
   <div class="bloco-bege">
     <div class="inner">
-      <div class="s-eyebrow">Seu perfil clínico</div>
+      <div class="s-eyebrow">Seu perfil</div>
       <h2 class="s-title">O que suas respostas <em>revelam</em></h2>
       <div class="s-divider"></div>
       <div class="perfil-card">
@@ -505,10 +641,10 @@ body { font-family: 'DM Sans', sans-serif; background: var(--off-white); color: 
 
       <div class="final-cta-wrap">
         <div class="final-cta-title">Pronto(a) para resolver<br><em>esse problema?</em></div>
-        <p class="final-cta-sub">Quero te entregar a possibilidade de tratar a causa e não só os sintomas. Compartilhe seu diagnóstico com a Dra. Luziane Mendes e descubra gratuitamente qual método é mais adequado para o seu caso.</p>
+        <p class="final-cta-sub">Quero te entregar a possibilidade de tratar a causa e não só os sintomas. Compartilhe seu resultado com a Dra. Luziane Mendes e descubra gratuitamente qual método é mais adequado para o seu caso.</p>
         <a href="#" id="wppMain" class="btn-wpp-main" target="_blank">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          Quero avaliar meu diagnóstico
+          Quero avaliar meu resultado
         </a>
         <div class="final-legal">Nenhum compromisso. Atendimento humanizado e gratuito.</div>
       </div>
@@ -540,11 +676,11 @@ const banco = {
         { m: "Nunca fiz nada específico para escoliose", s: "Apenas recebi o diagnóstico" },
         { m: "Fiz fisioterapia convencional, mas sem foco em escoliose", s: "Melhora parcial ou temporária" },
         { m: "Fiz Pilates ou exercícios, mas sem protocolo direcionado", s: "Atividade física geral" },
-        { m: "Fiz tratamento específico (Schroth, SEAS, ou similar)", s: "Com profissional especializado em escoliose" }
+        { m: "Fiz tratamento específico (S4D, Schroth, SEAS ou similar)", s: "Com profissional especializado em escoliose" }
       ]},
       { t: "Qual é o grau da sua curva, se você sabe?", h: "Se não souber exatamente, escolha a opção mais próxima da sua situação.", ops: [
-        { m: "Abaixo de 40 graus (Cobb)", s: "Curva moderada" },
-        { m: "Entre 40 e 50 graus", s: "Limítrofe para indicação cirúrgica" },
+        { m: "Abaixo de 40 graus (Cobb)", s: "Curva leve a moderada" },
+        { m: "Entre 40 e 50 graus", s: "Faixa em que a cirurgia costuma ser discutida" },
         { m: "Acima de 50 graus", s: "Curva severa" },
         { m: "Não sei / não recebi essa informação claramente", s: "Diagnóstico pouco explicado" }
       ]},
@@ -560,14 +696,14 @@ const banco = {
     tag: "Dor constante",
     qs: [
       { t: "Onde você sente dor com mais frequência?", h: "A localização da dor nos ajuda a entender quais estruturas estão mais sobrecarregadas.", ops: [
-        { m: "Lombar — parte baixa das costas", s: "Região que mais sofre pressão nas curvas" },
+        { m: "Lombar — parte baixa das costas", s: "Região que recebe muita carga no dia a dia" },
         { m: "Torácica — região do meio das costas e costelas", s: "Frequente em curvas com rotação vertebral" },
         { m: "Cervical — pescoço, ombros e cabeça", s: "Tensão muscular compensatória" },
         { m: "Em vários pontos ao mesmo tempo", s: "Dor difusa, difícil de localizar" }
       ]},
       { t: "Como a dor costuma aparecer?", h: "O padrão da dor revela muito sobre o que está acontecendo na sua coluna.", ops: [
-        { m: "Piora ao longo do dia, especialmente sentada ou em pé por muito tempo", s: "Relacionada à sobrecarga postural" },
-        { m: "Aparece de forma aguda e intensa, às vezes sem motivo claro", s: "Pode indicar compressão nervosa ou espasmo" },
+        { m: "Piora ao longo do dia, especialmente quando fico sentado(a) ou em pé por muito tempo", s: "Relacionada à sobrecarga postural" },
+        { m: "Aparece de forma aguda e intensa, às vezes sem motivo claro", s: "Merece atenção na avaliação" },
         { m: "É constante, como uma pressão ou tensão que nunca passa", s: "Dor de fundo crônica" },
         { m: "Piora em certas posições ou movimentos específicos", s: "Relacionada à mecânica da curva" }
       ]},
@@ -594,7 +730,7 @@ const banco = {
   estetica: {
     tag: "Estética e assimetria",
     qs: [
-      { t: "O que você percebe de diferente no seu corpo que mais te incomoda?", h: "Essas assimetrias têm origem na estrutura da curva — e muitas são modificáveis com o trabalho certo.", ops: [
+      { t: "O que você percebe de diferente no seu corpo que mais te incomoda?", h: "Essas assimetrias têm origem na estrutura da curva, e muitas podem ser trabalhadas com exercícios específicos.", ops: [
         { m: "Um ombro claramente mais alto que o outro", s: "Desnivelamento de cintura escapular" },
         { m: "Uma região do tronco mais proeminente de um lado", s: "Saliência costal — sinal de rotação vertebral (giba)" },
         { m: "Cintura assimétrica — um lado mais marcado que o outro", s: "Desnivelamento pélvico ou lombar" },
@@ -608,13 +744,13 @@ const banco = {
       ]},
       { t: "Há quanto tempo você convive com essa percepção do seu corpo?", h: "Entender o tempo de convivência ajuda a definir expectativas realistas de melhora.", ops: [
         { m: "Desde a adolescência — cresci com isso", s: "Longo processo de adaptação corporal" },
-        { m: "Percebi nos últimos 2 a 5 anos", s: "Pode estar associado a progressão da curva" },
+        { m: "Percebi nos últimos 2 a 5 anos", s: "Vale investigar se a curva mudou" },
         { m: "Notei recentemente — após gravidez, sedentarismo ou mudança de postura", s: "Fator desencadeante identificado" },
         { m: "Sempre soube, mas nunca busquei tratar", s: "Diagnóstico antigo sem abordagem" }
       ]},
       { t: "Você já fez algum trabalho corporal com foco em postura e alinhamento?", h: "", ops: [
         { m: "Pilates ou yoga — com melhora parcial de postura", s: "Atividade geral sem protocolo específico" },
-        { m: "Musculação — fortalecimento geral, mas sem foco na curva", s: "Pode criar compensações sem orientação" },
+        { m: "Musculação — fortalecimento geral, mas sem foco na curva", s: "Sem protocolo para a curva" },
         { m: "Fisioterapia postural — alguma melhora, mas sem resultado estético duradouro", s: "Abordagem sem especificidade para escoliose" },
         { m: "Ainda não comecei nada — esse é meu primeiro passo", s: "Início da jornada" }
       ]},
@@ -631,9 +767,9 @@ const banco = {
 const resultados = {
   cirurgia: {
     title: "Você merece uma <em>decisão informada</em>",
-    sub: "Seu diagnóstico revela que existe muito a ser explorado antes de qualquer decisão definitiva sobre cirurgia.",
+    sub: "Seu resultado mostra que existe muito a ser explorado antes de qualquer decisão definitiva sobre cirurgia.",
     perfilTitle: "Paciente em momento de decisão crítica",
-    perfilText: "Você está em um dos momentos mais delicados que alguém com escoliose pode enfrentar. A indicação cirúrgica traz uma mistura de medo, dúvida e desejo de controle sobre o próprio corpo. O que seu diagnóstico revela é que você precisa — antes de tudo — de informação clara, humanizada e tecnicamente responsável para tomar a melhor decisão para o seu caso.",
+    perfilText: "Você está em um dos momentos mais delicados que alguém com escoliose pode enfrentar. A indicação cirúrgica traz uma mistura de medo, dúvida e desejo de controle sobre o próprio corpo. O que suas respostas mostram é que você precisa, antes de tudo, de informação clara, humanizada e tecnicamente responsável para tomar a melhor decisão para o seu caso.",
     sinais: [
       { ic:"📐", t:"A curva e o grau importam", x:"O grau da curva, a idade e a fase de crescimento mudam as opções de tratamento. Em muitos casos, as diretrizes da SOSORT consideram o tratamento conservador específico uma opção a ser avaliada, principalmente quando ele nunca foi feito de forma estruturada." },
       { ic:"🔄", t:"Tratamento conservador não é 'deixar como está'", x:"Métodos de exercícios específicos para escoliose, como o Método S4D, são usados para ajudar a controlar a progressão da curva e melhorar a função, sempre com acompanhamento. Se você nunca fez um tratamento assim, vale conhecer essa possibilidade antes de decidir." },
@@ -642,10 +778,10 @@ const resultados = {
     ]
   },
   dor: {
-    title: "Sua dor tem <em>origem e tem solução</em>",
-    sub: "Seu diagnóstico indica que você está em um ciclo de dor que pode ser interrompido com a abordagem certa.",
+    title: "Sua dor tem <em>origem e tem caminho</em>",
+    sub: "Seu resultado mostra que você está em um ciclo de dor que pode ser interrompido com a abordagem certa.",
     perfilTitle: "Paciente com dor funcional relacionada à mecânica da curva",
-    perfilText: "A dor que você sente não é aleatória. Ela tem origem na forma como a sua coluna distribui a carga ao longo do dia — e é intensificada por músculos que trabalham de forma assimétrica para compensar o desvio vertebral. A boa notícia é que dor funcional tem abordagem. E a abordagem certa muda tudo.",
+    perfilText: "A dor que você sente não é aleatória. Na escoliose, ela costuma estar ligada à forma como a coluna distribui a carga ao longo do dia e aos músculos que trabalham de forma assimétrica para compensar a curva. A boa notícia é que esse tipo de dor tem abordagem, e a avaliação mostra o melhor caminho para o seu caso.",
     sinais: [
       { ic:"🎯", t:"Dor crônica na escoliose é tratável", x:"A dor na escoliose costuma estar ligada à forma como a coluna e os músculos lidam com a carga do dia a dia. Por isso, muitas vezes ela pode melhorar com exercícios específicos e orientação postural, depois de uma avaliação do seu caso." },
       { ic:"💊", t:"Analgésicos aliviam, mas não tratam a causa", x:"Medicamentos podem aliviar o sintoma, mas sozinhos não trabalham a causa mecânica da dor. Sem cuidar da musculatura e do padrão de movimento, a dor tende a voltar. Não suspenda nenhum medicamento sem falar com o seu médico." },
@@ -655,7 +791,7 @@ const resultados = {
   },
   estetica: {
     title: "Seu corpo pode ser <em>mais equilibrado</em>",
-    sub: "Seu diagnóstico revela que as assimetrias que você vê têm origem estrutural — e muitas são responsivas ao trabalho específico.",
+    sub: "Seu resultado mostra que as assimetrias que você vê têm origem estrutural, e muitas podem ser trabalhadas com exercícios específicos.",
     perfilTitle: "Paciente com foco em identidade corporal e equilíbrio postural",
     perfilText: "Você não está sendo vaidoso(a) ao se preocupar com a forma como seu corpo aparece. A assimetria que você enxerga no espelho é real, tem base estrutural, e interfere na sua confiança, na sua presença e na sua relação com o próprio corpo. Isso merece atenção clínica séria — não normalização.",
     sinais: [
@@ -673,6 +809,12 @@ function setProg(p){ document.getElementById('pBar').style.width=p+'%'; }
 function showScreen(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
+  document.getElementById('hdrBack').style.display = id==='s-intro' ? 'none' : 'block';
+}
+function headerBack(){
+  const ativa=document.querySelector('.screen.active').id;
+  if(ativa==='s-perguntas'){ voltar(); }
+  else if(ativa==='s-momento'){ showScreen('s-intro'); setProg(0); window.scrollTo(0,0); }
 }
 function goMomento(){ showScreen('s-momento'); setProg(8); window.scrollTo(0,0); }
 
@@ -697,7 +839,7 @@ function renderQ(){
     ol.appendChild(btn);
   });
   const nx=document.getElementById('btnNext');
-  nx.textContent=qi===total-1?'Ver meu diagnóstico →':'Próxima →';
+  nx.textContent=qi===total-1?'Ver meu resultado →':'Próxima →';
   nx.disabled=resp[qi]===undefined||resp[qi]===null;
   document.getElementById('btnBack').style.display=qi===0?'none':'inline-block';
   sel=resp[qi]!==undefined?resp[qi].i:null;
@@ -709,6 +851,7 @@ function pickOpt(i,text,btnEl){
   btnEl.classList.add('selected');
   sel=i; resp[qi]={i,text};
   document.getElementById('btnNext').disabled=false;
+  const q=qi; setTimeout(()=>{ if(qi===q) avancar(); }, 320);
 }
 
 function avancar(){
@@ -745,7 +888,7 @@ function mostrarResultado(){
 }
 
 function buildMsg(perfil,qs){
-  let m=`Olá, Dra. Luziane! 👋\n\nFiz o diagnóstico personalizado da Escoliose Academy.\n\n`;
+  let m=`Olá, Dra. Luziane! 👋\n\nFiz o teste da Escoliose Academy.\n\n`;
   m+=`*Meu momento:* ${banco[momento].tag}\n*Perfil identificado:* ${perfil}\n\n*Minhas respostas:*\n`;
   resp.forEach((res,i)=>{ m+=`• ${qs[i].t.replace('?','')}: ${res.text}\n`; });
   m+=`\nGostaria de receber uma avaliação do meu caso. Obrigado(a)!`;
