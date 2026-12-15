@@ -4,6 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Teste Escoliose | Dra. Luziane Mendes</title>
+<!-- Meta Pixel · Pixel Quiz Escoliose (2372531790172627). Só nomes de eventos, nenhum dado do teste. -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig',false,'2372531790172627');
+fbq('init','2372531790172627');
+fbq('track','PageView');
+function pixel(tipo,nome){ try{ if(typeof fbq==='function') fbq(tipo,nome); }catch(e){} }
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2372531790172627&ev=PageView&noscript=1"/></noscript>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
 
@@ -816,7 +829,7 @@ function headerBack(){
   if(ativa==='s-perguntas'){ voltar(); }
   else if(ativa==='s-momento'){ showScreen('s-intro'); setProg(0); window.scrollTo(0,0); }
 }
-function goMomento(){ showScreen('s-momento'); setProg(8); window.scrollTo(0,0); }
+function goMomento(){ pixel('trackCustom','IniciouTeste'); showScreen('s-momento'); setProg(8); window.scrollTo(0,0); }
 
 function escolherMomento(m){
   momento=m; qi=0; resp=[]; sel=null;
@@ -869,6 +882,7 @@ function voltar(){
 
 function mostrarResultado(){
   setProg(100);
+  pixel('trackCustom','ViuResultado');
   const r=resultados[momento], qs=banco[momento].qs;
   document.getElementById('sTitle').innerHTML=r.title;
   document.getElementById('sSub').textContent=r.sub;
@@ -886,6 +900,11 @@ function mostrarResultado(){
   document.getElementById('sales-page').style.display='block';
   window.scrollTo(0,0);
 }
+
+['wppMain','wppSticky'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el) el.addEventListener('click',()=>{ if(!window.__leadEnviado){ window.__leadEnviado=true; pixel('track','Lead'); } });
+});
 
 function buildMsg(perfil,qs){
   let m=`Olá, Dra. Luziane! 👋\n\nFiz o teste da Escoliose Academy.\n\n`;
