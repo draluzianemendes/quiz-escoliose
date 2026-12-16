@@ -563,7 +563,7 @@ em { font-style:normal !important; }
         <div class="intro-hero-txt">
           <div class="intro-head">
           <div class="intro-eyebrow">Teste gratuito &amp;&nbsp;personalizado</div>
-          <h1 class="intro-title">O que a sua<br><em>escoliose</em><br>quer te <strong class="t-dizer">dizer?</strong></h1>
+          <h1 class="intro-title"><span class="t-l1">O que a sua</span><br><em>escoliose</em><br><span class="t-l3">quer te <strong class="t-dizer">dizer?</strong></span></h1>
           </div>
           <p class="intro-sub">Responda <strong>5 perguntas</strong><br class="br-cel"> <span class="l2-cel">e entenda<br class="br-sub"> melhor o</span><br class="br-cel"> seu<br class="br-pc"> momento, com uma<br class="br-sub"> orientação personalizada.</p>
         </div>
@@ -1027,9 +1027,14 @@ cicloScan();
 /* Celular: se a pergunta chegar perto da foto (fonte do aparelho maior, letra diferente), diminui a letra até ficar com folga de 14px */
 function ajustaPergunta(){
   const t=document.querySelector('#s-intro .intro-title'), f=document.querySelector('#s-intro .intro-hero-img'); if(!t||!f) return;
-  t.style.fontSize=''; if(window.innerWidth>=900) return;
+  const l1=t.querySelector('.t-l1'), l2=t.querySelector('em'), l3=t.querySelector('.t-l3');
+  t.style.fontSize=''; if(l1) l1.style.fontSize=''; if(l2) l2.style.fontSize='';
+  if(window.innerWidth>=900) return;
   let tam=parseFloat(getComputedStyle(t).fontSize), n=0;
   while(t.getBoundingClientRect().right > f.getBoundingClientRect().left-14 && n<30){ tam-=0.5; t.style.fontSize=tam+'px'; n++; }
+  /* linhas 1 e 2 crescem até terminar junto com a interrogação da linha 3 */
+  if(l1&&l2&&l3){ const w3=l3.getBoundingClientRect().width;
+    for(const el of [l1,l2]){ const fs=parseFloat(getComputedStyle(el).fontSize), w=el.getBoundingClientRect().width; if(w>0) el.style.fontSize=(fs*w3/w).toFixed(2)+'px'; } }
 }
 window.addEventListener('resize', ajustaPergunta);
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(ajustaPergunta);
