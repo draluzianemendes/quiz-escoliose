@@ -416,7 +416,7 @@ em { font-style:normal !important; }
   /* selo alinhado com o topo da foto; pergunta centralizada na altura da foto */
   #s-intro .intro-head { grid-column:1; grid-row:1 / 3; align-self:stretch; position:relative; }
   #s-intro .intro-eyebrow { margin:0; }
-  #s-intro .intro-title { position:absolute; left:0; top:calc(50% + 22px); font-size:clamp(1.6rem,7.2vw,2.6rem); /* alinhada com a ponta esquerda do selo dourado */ transform:translateY(-50%); margin:0; line-height:1.2; }
+  #s-intro .intro-title { position:absolute; left:-3px; top:calc(50% + 22px); font-size:clamp(1.4rem,7.1vw,2.6rem); /* alinhada com a ponta esquerda do selo dourado */ transform:translateY(-50%); margin:0; line-height:1.2; }
   #s-intro .intro-title em { line-height:1.2; }
   #s-intro .intro-hero-img { grid-column:2; grid-row:1 / 3; align-self:center; }
   #s-intro .intro-sub { grid-column:1 / -1; grid-row:4; margin:0; text-align:center; }
@@ -1023,6 +1023,17 @@ function cicloScan(){
   setTimeout(cicloScan, 10600);
 }
 cicloScan();
+
+/* Celular: se a pergunta chegar perto da foto (fonte do aparelho maior, letra diferente), diminui a letra até ficar com folga de 14px */
+function ajustaPergunta(){
+  const t=document.querySelector('#s-intro .intro-title'), f=document.querySelector('#s-intro .intro-hero-img'); if(!t||!f) return;
+  t.style.fontSize=''; if(window.innerWidth>=900) return;
+  let tam=parseFloat(getComputedStyle(t).fontSize), n=0;
+  while(t.getBoundingClientRect().right > f.getBoundingClientRect().left-14 && n<30){ tam-=0.5; t.style.fontSize=tam+'px'; n++; }
+}
+window.addEventListener('resize', ajustaPergunta);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(ajustaPergunta);
+ajustaPergunta();
 
 function buildMsg(perfil,qs){
   const emo=emojiOrigem();
