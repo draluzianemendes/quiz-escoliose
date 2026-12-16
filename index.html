@@ -673,7 +673,7 @@ const banco = {
   cirurgia: {
     tag: "Cirurgia marcada",
     qs: [
-      { t: "Como você ficou sabendo que precisaria de cirurgia?", h: "Entender o caminho até aqui nos ajuda a compreender melhor o seu caso.", ops: [
+      { t: "Como você ficou sabendo que precisaria de cirurgia?", h: "Entender sua trajetória até aqui nos ajuda a compreender melhor o seu caso.", ops: [
         { m: "Meu ortopedista indicou após ver o raio-X", s: "Com base no grau da curva ou progressão" },
         { m: "A dor ficou insuportável e o médico disse que não tem outra opção", s: "Situação clínica severa" },
         { m: "Já ouvi falar de cirurgia há anos, mas só agora foi formalmente indicado(a)", s: "Processo longo de acompanhamento" },
@@ -791,10 +791,10 @@ const resultados = {
     ]
   },
   dor: {
-    title: "Sua dor tem <em>origem e tem caminho</em>",
+    title: "Sua dor tem <em>origem e tem tratamento</em>",
     sub: "Seu resultado mostra que você está em um ciclo de dor que pode ser interrompido com a abordagem certa.",
     perfilTitle: "Paciente com dor funcional relacionada à mecânica da curva",
-    perfilText: "A dor que você sente não é aleatória. Na escoliose, ela costuma estar ligada à forma como a coluna distribui a carga ao longo do dia e aos músculos que trabalham de forma assimétrica para compensar a curva. A boa notícia é que esse tipo de dor tem abordagem, e a avaliação mostra o melhor caminho para o seu caso.",
+    perfilText: "A dor que você sente não é aleatória. Na escoliose, ela costuma estar ligada à forma como a coluna distribui a carga ao longo do dia e aos músculos que trabalham de forma assimétrica para compensar a curva. A boa notícia é que esse tipo de dor tem abordagem, e a avaliação mostra o melhor tratamento para o seu caso.",
     sinais: [
       { ic:"🎯", t:"Dor crônica na escoliose é tratável", x:"A dor na escoliose costuma estar ligada à forma como a coluna e os músculos lidam com a carga do dia a dia. Por isso, muitas vezes ela pode melhorar com exercícios específicos e orientação postural, depois de uma avaliação do seu caso." },
       { ic:"💊", t:"Analgésicos aliviam, mas não tratam a causa", x:"Medicamentos podem aliviar o sintoma, mas sozinhos não trabalham a causa mecânica da dor. Sem cuidar da musculatura e do padrão de movimento, a dor tende a voltar. Não suspenda nenhum medicamento sem falar com o seu médico." },
@@ -906,9 +906,17 @@ function mostrarResultado(){
   if(el) el.addEventListener('click',()=>{ if(!window.__leadEnviado){ window.__leadEnviado=true; pixel('track','Lead'); } });
 });
 
+// Origem do anúncio (utm_content) vira um emoji discreto ao lado do perfil. Não vai para o pixel.
+// Tabela: dor 💊 · cirurgia 🏥 · assimetria 🩻 · pais 👨‍👩‍👧 · sem anúncio: nenhum
+const EMOJI_ORIGEM = { dor:'💊', cirurgia:'🏥', assimetria:'🩻', pais:'👨‍👩‍👧' };
+function emojiOrigem(){
+  try{ const c=(new URLSearchParams(location.search).get('utm_content')||'').toLowerCase().trim(); return EMOJI_ORIGEM[c]||''; }catch(e){ return ''; }
+}
+
 function buildMsg(perfil,qs){
+  const emo=emojiOrigem();
   let m=`Olá, Dra. Luziane! 👋\n\nFiz o teste da Escoliose Academy.\n\n`;
-  m+=`*Meu momento:* ${banco[momento].tag}\n*Perfil identificado:* ${perfil}\n\n*Minhas respostas:*\n`;
+  m+=`*Meu momento:* ${banco[momento].tag}\n*Perfil identificado:* ${emo?emo+' ':''}${perfil}\n\n*Minhas respostas:*\n`;
   resp.forEach((res,i)=>{ m+=`• ${qs[i].t.replace('?','')}: ${res.text}\n`; });
   m+=`\nGostaria de receber uma avaliação do meu caso. Obrigado(a)!`;
   return m;
